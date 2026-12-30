@@ -1,0 +1,26 @@
+朝日小屋 · 拓展日语词库
+
+拓展数据文件 wordbank-v1.js 按照 Creative Commons 署名—相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）发布。
+https://creativecommons.org/licenses/by-sa/4.0/
+
+本词库选取并整合日语词条、假名读法、词性和参考分级，删除重复条目，修订读音及中文释义，补写了部分释义，按学习需要重新编排。词汇分级是学习参考。JLPT 未发布固定分级词表。本授权范围为该拓展数据文件。
+
+日中释义、日语词条及读音部分取自 lxl66566 等贡献者的 Japanese-Chinese-thesaurus，Unlicense。
+https://github.com/lxl66566/Japanese-Chinese-thesaurus
+https://unlicense.org/
+
+Contains data from OpenJLPT (CC BY-SA 4.0), which uses JMdict and KANJIDIC2 (EDRDG), Jonathan Waller's JLPT lists, and Tatoeba.
+https://github.com/evanclan/OpenJLPT
+https://github.com/evanclan/OpenJLPT/blob/main/NOTICE.md
+
+Jonathan Waller, JLPT Resources (CC BY) — https://www.tanos.co.uk/jlpt/
+JMdict — https://www.edrdg.org/jmdict/j_jmdict.html
+KANJIDIC2 — https://www.edrdg.org/wiki/KANJIDIC_Project.html
+The EDRDG files are the property of the Electronic Dictionary Research and Development Group and are used in conformance with the Group's licence.
+https://www.edrdg.org/edrdg/licence.html
+Tatoeba — https://tatoeba.org/ (examples not included in this extended dataset)
+Changes include filtering, spelling and reading corrections, field selection, Chinese glosses, abridgement and reordering.
+
+参考词量资料
+https://www.uec-jp.com/common/images/course_suppliers05b.pdf
+https://www.jlpt.jp/e/reference/pdf/guidebook_s_e.pdf
