@@ -2,11 +2,20 @@
    leaving localStorage space for the next test. An unavailable archive is optional. */
 (() => {
   'use strict';
-  const prefix='asahi-v1:d';
+  let id='';
+  try{
+    const candidate=localStorage.getItem('asahi-account-v1');
+    if(/^[A-Za-z0-9_-]{20}$/.test(candidate||''))id=candidate;
+  }catch{}
+  const root=id?'asahi-v1@'+id+':':'asahi-v1:';
+  let zone='';
+  if(id)try{zone=JSON.parse(localStorage.getItem(root+'zone')||'""');}catch{}
+  globalThis.AsahiAccount={id,root,zone};
+  const prefix=root+'d';
   let dbPromise;
   function database() {
     if (!dbPromise) dbPromise = new Promise((resolve,reject)=>{
-      const request = indexedDB.open('asahi-writing-v1',1);
+      const request = indexedDB.open('asahi-writing-v1'+(id?'-'+id:''),1);
       request.onupgradeneeded = ()=>request.result.createObjectStore('days');
       request.onerror = ()=>reject(request.error);
       request.onblocked = ()=>reject(new Error('Archive unavailable'));
@@ -31,6 +40,10 @@
     });
   }
   async function read(day) {
+    if(id&&globalThis.AsahiLink){
+      const cached=await AsahiLink.historical(day);
+      if(cached)return cached;
+    }
     const text=await operation(day);
     return text?JSON.parse(text):null;
   }

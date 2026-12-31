@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node checks/build-pages.cjs",
     "start": "node checks/preview.cjs",
-    "test": "node checks/core.cjs && node checks/spelling-core.cjs && node checks/progress-core.cjs && node checks/writing-core.cjs"
+    "test": "node checks/core.cjs && node checks/spelling-core.cjs && node checks/progress-core.cjs && node checks/writing-core.cjs && node checks/sync-core.cjs"
   },
   "devDependencies": {
     "fflate": "0.8.2"

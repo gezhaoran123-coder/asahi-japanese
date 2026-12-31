@@ -1,6 +1,11 @@
 (() => {
   'use strict';
   const lines = {
+    cloud:'<path d="M7 18H6a4.7 4.7 0 0 1-.7-9.35 7 7 0 0 1 13.4 1.1 4.25 4.25 0 0 1-.9 8.25H17"/><path d="M12 20v-9m-3.2 3.2L12 11l3.2 3.2"/>',
+    synced:'<path d="M7 18H6a4.7 4.7 0 0 1-.7-9.35 7 7 0 0 1 13.4 1.1 4.25 4.25 0 0 1-.9 8.25H17"/><path d="m8.5 16.8 2.5 2.5 5-6"/>',
+    devices:'<rect x="2" y="4.5" width="15.5" height="11.5" rx="2"/><path d="M7 20h5m-2.5-4v4"/><rect x="14.5" y="9" width="7.5" height="12" rx="1.5" fill="white"/><path d="M18 18h.5"/>',
+    qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3h-2v4m7 0h-3v-3h3v-4M6.4 6.4h.2m10.8 0h.2m-11.2 11h.2"/>',
+    copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>',
     flag:'<path d="M5 21V4.2c5-4.6 9 4.5 15-.1v10.2c-6 4.6-10-4.5-15 .1"/>',
     arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
     bulb:'<path d="M10 21h4M9 18h6M9 15c0-2-3.5-3.3-3.5-7a6.5 6.5 0 0 1 13 0C18.5 11.7 15 13 15 15Z"/>',

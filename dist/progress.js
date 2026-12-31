@@ -42,7 +42,8 @@
     <h3>为什么 N2 目标是 6,000 词？</h3>
     <p>参考学习资料中 N5 约 800 词、N4 约 1,500 词、N3 约 3,500 词、N2 约 6,000 词、N1 约 10,000 词。数字按各阶段累计，进度条以 N2 为目标。</p>
     <p>JLPT 没有公布固定的分级词表。达到参考词量并不代表已达到考试等级，备考时也要练习语法、阅读和听力。</p>
-    <p>进度只保存在当前浏览器。清除网站数据、换设备或使用无痕窗口时，学习记录不会自动带过去。</p>
+    <p>${AsahiAccount.id?'已开启云同步。新设备输入同一份同步码即可继续学习。':'当前进度保存在本机。开启云同步后，在其他设备上输入同一份同步码即可继续学习。'}</p>
+    <button class="text-link" data-act="cloudPanel">${icon('cloud',17)} 管理云同步</button>
     <a href="https://www.uec-jp.com/common/images/course_suppliers05b.pdf#page=1" target="_blank" rel="noopener noreferrer">参考词量表 ${icon('newtab',14)}</a>
     <a href="https://www.jlpt.jp/e/reference/pdf/guidebook_s_e.pdf#page=10" target="_blank" rel="noopener noreferrer">JLPT 官方说明 ${icon('newtab',14)}</a>
     <a href="assets/word-sources.txt" target="_blank" rel="noopener">拓展词库来源 ${icon('newtab',14)}</a></div>`);

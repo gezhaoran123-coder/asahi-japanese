@@ -50,7 +50,19 @@
     rows:rows.filter(row => row.cat === index)
   }));
 
-  function dateKey(now = new Date()) {
+  // Linked browsers switch daily decks together, even across time zones.
+  let calendar,calendarZone;
+  function dateKey(now = new Date(),zone=globalThis.AsahiAccount?.zone) {
+    if(zone){
+      try{
+        if(!calendar||calendarZone!==zone){
+          calendar=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+          calendarZone=zone;
+        }
+        const parts=Object.fromEntries(calendar.formatToParts(now).map(x=>[x.type,x.value]));
+        return parts.year+'-'+parts.month+'-'+parts.day;
+      }catch{/* Devices without timezone data keep using their local calendar. */}
+    }
     const pad = n => String(n).padStart(2, '0');
     return [now.getFullYear(), pad(now.getMonth()+1), pad(now.getDate())].join('-');
   }

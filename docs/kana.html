@@ -35,6 +35,12 @@
 
 
 
+
+
+
+
+
+
 <style id="first-frame">html{background:#f7faf9}.skip{position:absolute;left:-999px}.skip:focus{left:1rem}#retry{background:#007e6c;color:white;border:none;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}</style></head>
 <body data-page="kana">
  <a href="#main" class="skip">跳至学习内容</a>
@@ -1541,6 +1547,96 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
  .view-write .page-head p{max-width:14em}
 }
 
+</style><style>
+/* Account controls share the existing masthead, including on the standalone chart. */
+.nav-wrap .logo{white-space:nowrap;flex-shrink:0}
+.user-tools{justify-self:end;display:flex;align-items:center;gap:12px;min-width:0}
+.user-tools .profile{gap:12px;white-space:nowrap}
+.cloud-badge,.cloud-profile,.cloud-privacy,.cloud-sign,.cloud-bottom,.cloud-current,.cloud-summary,.cloud-toggle,.cloud-check,.cloud-bottom>span{
+ display:flex;align-items:center
+}
+.cloud-badge{position:relative;justify-content:center;gap:5px;color:var(--brand);border-radius:20px;padding:7px 10px;min-height:36px;white-space:nowrap;font-size:.875rem;font-weight:650;background:#ebf8f4}
+.cloud-badge:hover,.cloud-profile:hover{background:#d9f4eb}
+.cloud-badge[data-phase="offline"],.cloud-badge[data-phase="error"],.cloud-badge[data-phase="storage"]{background:#fff3dd;color:#985112}
+.cloud-badge[data-phase="saving"] .ic{animation:sync-turn 1.4s linear infinite}
+@keyframes sync-turn{to{transform:rotate(360deg)}}
+.cloud-profile{width:100%;text-align:left;gap:13px;margin:13px 0;background:var(--soft);border-radius:15px;padding:12px 14px;color:var(--brand)}
+.cloud-profile span{flex:1}
+.cloud-profile b,.cloud-summary strong{display:block;color:var(--ink)}
+.cloud-profile small,.cloud-summary small,.cloud-check small{display:block;font-size:.875rem;font-weight:450;color:#4e6863;margin-top:2px}
+.cloud-profile strong{font-size:.94rem}
+#modal.cloud-dialog{width:min(450px,calc(100% - 24px));max-height:92dvh;padding:24px 26px 25px;overflow:auto;overscroll-behavior:contain}
+.cloud-dialog .modal-head{margin:0 0 16px}
+.cloud-dialog .modal-head h2{font-size:1.32rem;letter-spacing:.01em}
+.cloud-summary{background:linear-gradient(115deg,#e8f8f1,#f3faf2);border:1px solid #d7eee3;padding:15px;gap:13px;border-radius:18px}
+.cloud-summary strong{font-size:1.075rem;font-weight:650}
+.cloud-summary b{font-size:1.28rem;color:var(--brand);line-height:1}
+.cloud-sign{height:47px;width:47px;flex:none;justify-content:center;color:var(--brand);border-radius:15px;background:white;box-shadow:0 3px 9px #337d6510}
+.cloud-current,.cloud-bottom{justify-content:space-between;gap:8px;font-size:.905rem;color:var(--muted);margin:14px 0 20px}
+.cloud-current{justify-content:space-around}
+.cloud-current b{color:var(--brand)}
+.cloud-lead,.cloud-hint{line-height:1.72;margin:15px 0 19px;font-size:1rem;color:#425955}
+.cloud-hint{font-size:.89rem;color:#536d67;margin:16px 0 1px}
+.cloud-privacy{gap:8px;align-items:flex-start;padding:12px 13px;border-radius:13px;background:#f3f8f7;color:#40625d;margin:19px 0 0;font-size:.89rem;line-height:1.65}
+.cloud-privacy.warn{background:#fff6e7;color:#83531e;margin:14px 0 17px}
+.cloud-privacy .ic{flex:none;margin-top:3px}
+.cloud-issue{margin-top:14px;color:#9f342c;background:var(--red-bg);border-radius:12px;padding:12px;font-size:.94rem}
+.cloud-dialog .cloud-action{width:100%;min-height:46px;margin-top:10px;font-size:1rem;letter-spacing:.01em}
+.cloud-dialog .cloud-action[disabled]{cursor:wait;opacity:.75}
+.cloud-action+.cloud-action{margin-top:11px}
+.cloud-bottom{margin:17px 0 0;padding-top:14px;border-top:1px solid var(--rim)}
+.cloud-bottom>span{gap:6px}
+.cloud-cancel{display:block;margin:16px auto 0}
+.cloud-dialog label[for="pair-code"]{font-size:.94rem;font-weight:650}
+#pair-code{display:block;margin:7px 0;width:100%;line-height:1.5;color:var(--deep);font-family:ui-monospace,Consolas,monospace;padding:12px 13px;outline-offset:2px;border:1.5px solid #b1cdc6;border-radius:12px;background:#fbfdfc;min-height:48px;font-size:1rem}
+#pair-code:focus{border-color:#007e6c}
+#pair-code::placeholder{font-family:inherit;color:#687a77;letter-spacing:0}
+.cloud-toggle,.cloud-check{gap:9px;cursor:pointer;font-size:.92rem;color:var(--muted);margin:10px 0}
+.cloud-check{align-items:flex-start;padding:5px 2px;margin:16px 0 7px}
+.cloud-check b{font-size:1rem;color:var(--ink)}
+.cloud-dialog input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);flex:none;margin:2px 0}
+.cloud-code-box{text-align:center;border-radius:17px;background:#f5faf8;border:1px solid #dcefe8;padding:13px 10px}
+#pair-qr svg{display:block;margin:0 auto 9px;background:white;width:min(182px,50vw,28dvh);height:auto;border-radius:10px}
+#pair-text{display:block;color:#14584e;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:1.07rem;line-height:1.65;font-weight:650;letter-spacing:.015em;overflow-wrap:anywhere;user-select:all}
+@media(min-width:721px){
+ .nav-wrap{grid-template-columns:auto 1fr auto;column-gap:15px}
+ .nav-wrap nav{justify-content:center;gap:clamp(11px,1.65vw,25px)}
+}
+@media(min-width:721px) and (max-width:1310px){
+ .user-tools,.user-tools .profile{gap:8px}
+ .cloud-badge{padding-inline:8px}
+}
+@media(min-width:721px) and (max-width:1220px){
+ .nav-wrap nav{gap:13px}
+ .user-tools .cloud-badge span{display:none}
+ .user-tools .cloud-badge{width:37px;height:37px;padding:0}
+}
+@media(min-width:721px) and (max-width:1090px){.nav-wrap nav a .ic{display:none}}
+@media(min-width:721px) and (max-width:910px){
+ .nav-wrap{column-gap:8px}.nav-wrap nav{gap:10px}
+ .user-tools .streak{display:none}
+}
+@media(max-width:720px){
+ .user-tools,.user-tools .profile{gap:8px}
+ .cloud-badge{padding-inline:9px}.user-tools .streak{padding-inline:8px}
+ .user-tools .avatar{width:38px;height:38px}
+}
+@media(max-width:430px){
+ .nav-wrap .logo{font-size:1.18rem;gap:4px}.nav-wrap .logo img{width:33px}
+ .cloud-badge{gap:4px;padding-inline:8px;font-size:.83rem}
+ .user-tools,.user-tools .profile{gap:6px}
+ .user-tools .streak{font-size:.8rem;padding-inline:7px;gap:3px}
+ .user-tools .streak .ic{width:17px}
+ #modal.cloud-dialog{padding:19px}
+ .cloud-dialog .modal-head{margin-bottom:12px}
+}
+@media(max-width:454px){
+ .user-tools .streak{display:none}
+ .user-tools,.user-tools .profile{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.cloud-badge[data-phase="saving"] .ic{animation:none}}
+@media print{.cloud-dialog,.cloud-badge,.cloud-code-box{display:none!important}}
+
 </style></template><script>(()=>{const t=document.getElementById("asahi-theme");document.head.append(t.content);t.remove()})();</script>
 <script>(()=>{if(!('serviceWorker' in navigator)||!window.isSecureContext)return;const docPath=location.pathname;navigator.serviceWorker.register('./asahi-cache.js').then(()=>navigator.serviceWorker.ready).then(reg=>reg.active?.postMessage({type:'warm',path:docPath})).catch(()=>{});})();</script><script>
 /* Shared learning data and date computations. No remote requests are needed. */
@@ -1595,7 +1691,19 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     rows:rows.filter(row => row.cat === index)
   }));
 
-  function dateKey(now = new Date()) {
+  // Linked browsers switch daily decks together, even across time zones.
+  let calendar,calendarZone;
+  function dateKey(now = new Date(),zone=globalThis.AsahiAccount?.zone) {
+    if(zone){
+      try{
+        if(!calendar||calendarZone!==zone){
+          calendar=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+          calendarZone=zone;
+        }
+        const parts=Object.fromEntries(calendar.formatToParts(now).map(x=>[x.type,x.value]));
+        return parts.year+'-'+parts.month+'-'+parts.day;
+      }catch{/* Devices without timezone data keep using their local calendar. */}
+    }
     const pad = n => String(n).padStart(2, '0');
     return [now.getFullYear(), pad(now.getMonth()+1), pad(now.getDate())].join('-');
   }
@@ -2862,6 +2970,11 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
 (() => {
   'use strict';
   const lines = {
+    cloud:'<path d="M7 18H6a4.7 4.7 0 0 1-.7-9.35 7 7 0 0 1 13.4 1.1 4.25 4.25 0 0 1-.9 8.25H17"/><path d="M12 20v-9m-3.2 3.2L12 11l3.2 3.2"/>',
+    synced:'<path d="M7 18H6a4.7 4.7 0 0 1-.7-9.35 7 7 0 0 1 13.4 1.1 4.25 4.25 0 0 1-.9 8.25H17"/><path d="m8.5 16.8 2.5 2.5 5-6"/>',
+    devices:'<rect x="2" y="4.5" width="15.5" height="11.5" rx="2"/><path d="M7 20h5m-2.5-4v4"/><rect x="14.5" y="9" width="7.5" height="12" rx="1.5" fill="white"/><path d="M18 18h.5"/>',
+    qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3h-2v4m7 0h-3v-3h3v-4M6.4 6.4h.2m10.8 0h.2m-11.2 11h.2"/>',
+    copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>',
     flag:'<path d="M5 21V4.2c5-4.6 9 4.5 15-.1v10.2c-6 4.6-10-4.5-15 .1"/>',
     arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
     bulb:'<path d="M10 21h4M9 18h6M9 15c0-2-3.5-3.3-3.5-7a6.5 6.5 0 0 1 13 0C18.5 11.7 15 13 15 15Z"/>',
@@ -2916,11 +3029,20 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
    leaving localStorage space for the next test. An unavailable archive is optional. */
 (() => {
   'use strict';
-  const prefix='asahi-v1:d';
+  let id='';
+  try{
+    const candidate=localStorage.getItem('asahi-account-v1');
+    if(/^[A-Za-z0-9_-]{20}$/.test(candidate||''))id=candidate;
+  }catch{}
+  const root=id?'asahi-v1@'+id+':':'asahi-v1:';
+  let zone='';
+  if(id)try{zone=JSON.parse(localStorage.getItem(root+'zone')||'""');}catch{}
+  globalThis.AsahiAccount={id,root,zone};
+  const prefix=root+'d';
   let dbPromise;
   function database() {
     if (!dbPromise) dbPromise = new Promise((resolve,reject)=>{
-      const request = indexedDB.open('asahi-writing-v1',1);
+      const request = indexedDB.open('asahi-writing-v1'+(id?'-'+id:''),1);
       request.onupgradeneeded = ()=>request.result.createObjectStore('days');
       request.onerror = ()=>reject(request.error);
       request.onblocked = ()=>reject(new Error('Archive unavailable'));
@@ -2945,6 +3067,10 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     });
   }
   async function read(day) {
+    if(id&&globalThis.AsahiLink){
+      const cached=await AsahiLink.historical(day);
+      if(cached)return cached;
+    }
     const text=await operation(day);
     return text?JSON.parse(text):null;
   }
@@ -2990,12 +3116,17 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     if(entry?.bank===capacity) return capacity;
     return entry||knownDay(day)?original:capacity;
   }
-  function record(day,deck,bank) {
+  function record(day,deck,bank,existing) {
     const ids=xs=>[...new Set((xs||[]).filter(id=>valid(id)&&deck.includes(id)))];
     const known=ids(day.learned), again=ids(day.again);
     const round=day.spelling;
     const passed=Array.isArray(round?.queue) ? deck.filter(id=>round.round>1 || !round.queue.includes(id)):[];
-    return {quiz:!!day.quiz.submitted,learned:known.length,answered:AsahiCore.countAnswered(day.quiz),bank,known,again,passed};
+    // A newly paired device can have started on a different date. Keep those
+    // word IDs in the cumulative total without adding them to today's 20 cards.
+    const retain=(key,list)=>[...new Set([...list,...(existing?.[key]||[]).filter(id=>valid(id)&&!deck.includes(id))])];
+    return {quiz:!!day.quiz.submitted,learned:known.length,answered:AsahiCore.countAnswered(day.quiz),bank,
+      known:retain('known',known),again:retain('again',again),
+      passed:[...new Set([...passed,...(existing?.passed||[]).filter(valid)])]};
   }
   function total(history) {
     const known=new Set(), tested=new Set(), since=new Map();
@@ -3028,7 +3159,7 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
   const toast = document.querySelector('#toast');
   let isChart = document.body.dataset.page === 'kana';
   const actions = {}, views = {}, cleanups = [];
-  const prefix = 'asahi-v1:';
+  const prefix = globalThis.AsahiAccount?.root || 'asahi-v1:';
   const memory = new Map();
   let toastTimer;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -3060,6 +3191,8 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     finally{ recovering=false; }
   }
   function put(key,data) {
+    const shared=AsahiAccount.id&&globalThis.AsahiLink&&['saved','listening','write-v1'].includes(key);
+    const old=shared?get(key,null):null;
     try {
       localStorage.setItem(prefix+key,JSON.stringify(data));
       memory.delete(key);
@@ -3068,6 +3201,7 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
       recoverSpace();
       document.querySelector('#storageNote').hidden = false;
     }
+    if(shared)AsahiLink.shared(key,old,data);
   }
   function newState() {
     const today = C.dateKey();
@@ -3118,11 +3252,12 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     }
     put('d'+today,day);
     const log = state.history = get('history',{});
-    const record = AsahiProgress.record(day,state.deck,state.bankSize);
+    const record = AsahiProgress.record(day,state.deck,state.bankSize,log[today]);
     if (record.quiz || record.learned || record.answered || day.again.length || log[today]) {
       log[today] = record;
       put('history',log);
     }
+    if(AsahiAccount.id)globalThis.AsahiLink?.day(today,state.deck,state.bankSize,previous,day,area);
     const n = document.querySelector('#streak');
     if (n) n.textContent = streak();
     return true;
@@ -3183,12 +3318,16 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     header.innerHTML = `<div class="wrap nav-wrap">
       <a class="logo" href="${href('home')}" aria-label="朝日小屋首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1MiIgZmlsbD0ibm9uZSI+CiA8cGF0aCBkPSJNMTIgMjlhMTYgMTYgMCAwIDEgMzIgMCIgZmlsbD0iI0ZGQjc0OCIvPgogPGcgc3Ryb2tlPSIjRkZBQTMxIiBzdHJva2Utd2lkdGg9IjMuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICA8cGF0aCBkPSJNMjggM3Y0TTE1IDYuNmwyIDMuM001LjggMTYuOGwzLjQgMS43TTQxIDYuNmwtMiAzLjNNNTAuMiAxNi44bC0zLjQgMS43Ii8+CiA8L2c+CiA8cGF0aCBkPSJNMSAyNy41YzExLjItMSAyMC4zIDEuMiAyNyA2LjUgNy01LjMgMTUuOC03LjUgMjctNi41bC00IDE0Yy04LjYtMS4yLTE1LjkgMS43LTIzIDcuMUMyMSA0My4yIDEzLjYgNDAuMyA1IDQxLjV6IiBmaWxsPSIjMERBMjhCIiBzdHJva2U9IiMwREEyOEIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiA8cGF0aCBkPSJNNi44IDMzLjJjOC42LjEgMTUuNyAyLjkgMjEuMiA3LjEgNS41LTQuMiAxMi42LTcgMjEuMi03LjEiIHN0cm9rZT0iI0ZGRiIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=" alt="" width="44" height="42"><span>朝日小屋</span></a>
       <nav aria-label="学习导航">${nav.map(([link,ic,label])=>`<a href="${href(link)}" ${active===link?'aria-current="page"':''}>${icon(ic,19)}<span>${label}</span></a>`).join('')}</nav>
-      <button class="profile" data-act="profile" aria-label="学习记录和收藏" title="学习记录和收藏"><span class="streak">${icon('flame',21)}<span>连续 <b id="streak">${streak()}</b> 天</span></span><span class="avatar">${sprite('shiba')}</span></button>
+      <div class="user-tools">
+        <button class="cloud-badge" data-act="cloudPanel" aria-label="云同步" title="云同步">${icon('cloud',19)}<span>云同步</span></button>
+        <button class="profile" data-act="profile" aria-label="学习记录和收藏" title="学习记录和收藏"><span class="streak">${icon('flame',21)}<span>连续 <b id="streak">${streak()}</b> 天</span></span><span class="avatar">${sprite('shiba')}</span></button>
+      </div>
     </div>`;
+    globalThis.AsahiLink?.paint();
   }
-  function render(top=true) {
+  function render(top=true,retainModal=false) {
     while (cleanups.length) cleanups.pop()();
-    if (modal.open) modal.close();
+    if (modal.open&&!retainModal) modal.close();
     stopVoice();
     const route = currentRoute();
     state.current = route.name;
@@ -3267,10 +3406,12 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
         const r=state.history[key], done=r?.quiz || r?.learned===20;
         return `<div class="${key===state.today?'today':''}"><small>${key===state.today?'今天':weekday(key).slice(-1)}</small><span class="${done?'done':''}">${done?icon('check',19):Number(key.slice(-2))}</span></div>`;
       }).join('')}</div>
-      <p class="minor">完成当天任一任务即可打卡。进度保存在当前浏览器中，每天按本地日期更新。</p>
+      <p class="minor">完成当天任一任务即可打卡。${AsahiAccount.zone?'所有已配对设备按同一时区换日。':'学习日按本地日期更新。'}</p>
+      <button class="cloud-profile" data-act="cloudPanel">${icon('cloud',21)}<span><b>云同步</b><small>${AsahiAccount.id?'在新设备上继续学习':'在手机和电脑上同步学习记录'}</small></span><strong data-cloud-label>${AsahiAccount.id?'已连接':'开启'}</strong></button>
       <button class="line-link" data-act="go" data-goto="collection">${icon('saved')} 我的收藏 <span>${state.saved.words.length} 词 · ${state.saved.quotes.length} 句</span></button>
       ${entries.length?`<h3 class="history-title">学习足迹</h3><div class="history-list">${entries.map(([day,r])=>`<div><span>${day===state.today?'今天':dateText(day,day.slice(0,4)!==state.today.slice(0,4))}</span>${r.quiz?`<button class="text-link" data-act="go" data-goto="report/${day}">测试答案</button>`:`<span class="minor">${r.answered? r.answered+' 题':'未交卷'}</span>`}<button class="text-link" data-act="go" data-goto="${day===state.today?'words':'review/'+day}">单词 ${r.learned}/20</button></div>`).join('')}</div>`:''}
-    `);
+    `,'profile-dialog');
+    globalThis.AsahiLink?.paint();
   };
 
   views.home = () => {
@@ -3410,15 +3551,39 @@ a.goal-mini{display:block;text-align:left;border-radius:16px;max-width:710px;wid
     if (refreshDay()) return;
     const next = newState();
     const changed = ['day','saved','history'].some(k=> JSON.stringify(next[k])!==JSON.stringify(state[k]));
-    if (changed) { Object.assign(state,next); render(false); }
+    if (!changed && state.start===next.start) return;
+    const {current,args}=state;
+    const sameQuiz=JSON.stringify(state.day.quiz)===JSON.stringify(next.day.quiz);
+    const sameRound=JSON.stringify(state.day.spelling)===JSON.stringify(next.day.spelling);
+    const sameDeck=state.start===next.start&&state.bankSize===next.bankSize;
+    if(sameQuiz)next.day.quiz=state.day.quiz;
+    if(sameRound)next.day.spelling=state.day.spelling;
+    Object.assign(state,next,{current,args});
+    const n=document.querySelector('#streak');if(n)n.textContent=streak();
+    if(modal.open&&modal.classList.contains('profile-dialog'))actions.profile();
+    if(modal.open&&modal.classList.contains('cloud-dialog'))globalThis.AsahiLink?.paint();
+    if(['listen','write','kana'].includes(current))return;
+    if(current==='quiz'&&sameQuiz)return;
+    if(current==='spell'&&sameRound&&sameDeck&&state.day.learned.length===20&&state.day.spelling){
+      const pill=main.querySelector('.goal-mini');if(pill)pill.outerHTML=A.tracker.small();
+      return;
+    }
+    const focus=main.contains(document.activeElement)?document.activeElement:null;
+    const caret=focus?.tagName==='INPUT'?{id:focus.id,start:focus.selectionStart,end:focus.selectionEnd}:null;
+    if(current==='words'&&sameDeck&&A.tracker.ready())A.vocab.list();
+    else render(false,true);
+    if(caret?.id&&!modal.open){
+      const target=document.getElementById(caret.id);
+      if(target){target.focus({preventScroll:true});if(caret.start!=null)target.setSelectionRange(caret.start,caret.end);}
+    }
   }
   window.addEventListener('pageshow', e=>{if (e.persisted) sync();});
   window.addEventListener('storage',e=>{
-    if (e.key===prefix+'d'+state.today || e.key===prefix+'saved' || e.key===prefix+'history') sync();
+    if (e.key===prefix+'d'+state.today || e.key===prefix+'saved' || e.key===prefix+'history' || e.key===prefix+'start') sync();
   });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync(); });
   setInterval(()=>{ if(!document.hidden) refreshDay(); },15000);
-  globalThis.A = {C,words,quotes,main,modal,state,views,actions,cleanups,esc,notify,get,put,save,href,go,dateText,weekday,speaker,keep,sprite,progress,rich,popup,pageHeading,render,stopVoice,say};
+  globalThis.A = {C,words,quotes,main,modal,state,views,actions,cleanups,esc,notify,get,put,save,href,go,dateText,weekday,speaker,keep,sprite,progress,rich,popup,pageHeading,render,stopVoice,say,sync};
   document.addEventListener('DOMContentLoaded',()=>render());
 })();
 
@@ -4609,6 +4774,7 @@ globalThis.AsahiStrokes = {
   actions.backTop=()=>window.scrollTo({top:0,behavior:'smooth'});
   actions.mark=el=>{
     const {id,status}=el.dataset;
+    const prior=reportDay!==state.today?structuredClone(reportRecord):null;
     const old=window.scrollY;
     if(report.marks[id]===status) delete report.marks[id];
     else report.marks[id]=status;
@@ -4621,6 +4787,7 @@ globalThis.AsahiStrokes = {
       if(!historic?.quiz?.submitted) return;
       historic.quiz.marks=report.marks;
       put('d'+reportDay,historic);
+      if(AsahiAccount.id)globalThis.AsahiLink?.day(reportDay,[],state.bankSize,prior,historic,'marks');
     }
     renderReport();
     window.scrollTo({top:old,behavior:'instant'});
@@ -4990,7 +5157,7 @@ globalThis.AsahiSpellings = {
         return `<article class="panel saved-quote"><div><h3 lang="ja">${rich(q)}</h3><p>${q.zh}</p></div><div class="tools">${speaker(q.plain,'朗读句子')}${keep('quotes',q.id)}</div></article>`;
       }).join('')}</div>`:`<div class="empty-state panel">${sprite('bluebook')}还没有收藏的${isWords?'单词':'句子'}。点击 ${icon('saved',18)} 就可以收进这里。<br><a class="btn soft" href="${href(isWords?'words':'home')}">${isWords?'去学单词':'去看每日一句'}</a></div>`}`;
   };
-  A.vocab={wordArt,meaning,title,wordTile};
+  A.vocab={wordArt,meaning,title,wordTile,list};
   actions.savedTab=el=>{collectionTab=el.dataset.tab;views.collection();};
 })();
 
@@ -5755,12 +5922,14 @@ globalThis.AsahiSpellings = {
     });
     on(document.querySelector('#header .profile'),'click',pause);
     on(window,'pagehide',pause);
-    on(window,'storage',e=>{
-      if(e.key!=='asahi-v1:'+logKey||disposed)return;
+    const updateListening=()=>{
+      if(disposed)return;
       const updated=core.clean(get(logKey,{}),ids);
       if(updated.id&&updated.id!==story.id&&!modal.open&&!running())A.render(false);
       else{known=updated.known.includes(story.id);paintPrefs();}
-    });
+    };
+    on(window,'storage',e=>{if(e.key===AsahiAccount.root+logKey)updateListening();});
+    on(window,'asahi-listening',updateListening);
     const dispose=()=>{
       if(disposed)return;disposed=true;listeners.abort();
       stopRun();audio.removeAttribute('src');audio.load();
@@ -5816,7 +5985,8 @@ globalThis.AsahiSpellings = {
     <h3>为什么 N2 目标是 6,000 词？</h3>
     <p>参考学习资料中 N5 约 800 词、N4 约 1,500 词、N3 约 3,500 词、N2 约 6,000 词、N1 约 10,000 词。数字按各阶段累计，进度条以 N2 为目标。</p>
     <p>JLPT 没有公布固定的分级词表。达到参考词量并不代表已达到考试等级，备考时也要练习语法、阅读和听力。</p>
-    <p>进度只保存在当前浏览器。清除网站数据、换设备或使用无痕窗口时，学习记录不会自动带过去。</p>
+    <p>${AsahiAccount.id?'已开启云同步。新设备输入同一份同步码即可继续学习。':'当前进度保存在本机。开启云同步后，在其他设备上输入同一份同步码即可继续学习。'}</p>
+    <button class="text-link" data-act="cloudPanel">${icon('cloud',17)} 管理云同步</button>
     <a href="https://www.uec-jp.com/common/images/course_suppliers05b.pdf#page=1" target="_blank" rel="noopener noreferrer">参考词量表 ${icon('newtab',14)}</a>
     <a href="https://www.jlpt.jp/e/reference/pdf/guidebook_s_e.pdf#page=10" target="_blank" rel="noopener noreferrer">JLPT 官方说明 ${icon('newtab',14)}</a>
     <a href="assets/word-sources.txt" target="_blank" rel="noopener">拓展词库来源 ${icon('newtab',14)}</a></div>`);
@@ -6708,6 +6878,969 @@ globalThis.AsahiSpellings = {
     const item=byId.get(el.dataset.id),review=el.dataset.review==='true'&&filter==='fix';
     jump(item,review,review);
   };
+  function syncBook(){
+    book=load();
+    if(A.state.current!=='write'||!$('.write-stats'))return;
+    const input=$('#jp-sentence');
+    if(inComposition||document.activeElement===input||modal.open||(input?.value&&!result)){
+      $('.write-stats').outerHTML=stage();
+      return;
+    }
+    views.write();
+  }
+  addEventListener('asahi-writing',syncBook);
+  addEventListener('storage',e=>{if(e.key===AsahiAccount.root+key)syncBook();});
+})();
+
+</script>
+<script>
+/* Progress leaves this browser only after the learner links a device.
+   A document is a set of independent, stamped fields. Counts are always derived. */
+(() => {
+  'use strict';
+  const C=AsahiCore, P=AsahiProgress;
+  const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s));
+  const word=n=>Number.isInteger(n)&&n>=0&&n<P.capacity;
+  const bank=n=>n===P.original?P.original:P.capacity;
+  const integer=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  const unique=xs=>[...new Set(xs)];
+  const oneOf=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+  const equal=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
+  const empty=id=>({id,fields:{}});
+  const field=(doc,key,fallback)=>doc?.fields?.[key]?.[1]??fallback;
+  const dayId=key=>'d'+key;
+  const deckFor=(base,key,n)=>C.wordIds(C.elapsed(base,key),bank(n));
+  const deckKey=ids=>'s'+ids.join('.');
+  const isId=id=>['plan','saved','listening','write-v1'].includes(id)||(/^d/.test(id)&&date(id.slice(1)));
+  function clock(node) {
+    let last=0;
+    return {
+      see(doc){for(const [s] of Object.values(doc.fields))last=Math.max(last,Number(s.slice(0,13))||0);},
+      next(){last=Math.max(last+1,Date.now());return String(last).padStart(13,'0')+'-'+node;}
+    };
+  }
+  function round(raw,deck) {
+    if(!raw||!integer(raw.round,1e7)||raw.round<1||!Array.isArray(raw.queue))return null;
+    const queue=unique(raw.queue.filter(n=>deck.includes(n)));
+    const misses={};
+    for(const id of deck)if(integer(raw.misses?.[id],1e7)&&raw.misses[id])misses[id]=raw.misses[id];
+    return {round:raw.round,queue,misses};
+  }
+  function mergeRound(a,b) {
+    if(a.round!==b.round)return a.round>b.round?a:b;
+    // Within one attempt, a successfully spelled word never re-enters the queue.
+    const misses={...a.misses};
+    for(const [id,n] of Object.entries(b.misses))misses[id]=Math.max(misses[id]||0,n);
+    return {round:a.round,queue:a.queue.filter(id=>b.queue.includes(id)),misses};
+  }
+  function merge(lhs,rhs) {
+    if(!lhs)return rhs;
+    if(!rhs)return lhs;
+    if(lhs.id!==rhs.id)throw Error('Cannot combine different records');
+    const doc={id:lhs.id,fields:{...lhs.fields}};
+    for(const [k,e] of Object.entries(rhs.fields)) {
+      const prev=doc.fields[k];
+      if(!prev){doc.fields[k]=e;continue;}
+      const [a,b]=prev[0]>e[0]?[prev,e]:[e,prev];
+      let v=a[1];
+      if(doc.id[0]==='d'&&/^s\d/.test(k))v=mergeRound(a[1],b[1]);
+      if(doc.id==='write-v1'&&k.startsWith('r:'))v={...v,solved:!!(v.solved||b[1].solved),attempts:Math.max(v.attempts,b[1].attempts)};
+      // Do not reopen a submitted exam or undo a passed spelling through a stale tab.
+      if(doc.id[0]==='d'&&(k==='submitted'||/^p\d/.test(k)))v=!!(v||b[1]);
+      doc.fields[k]=[a[0],v];
+    }
+    return doc;
+  }
+  function change(id,stamp,prev,now) {
+    const out=empty(id);
+    const set=(k,v)=>{if(!equal(prev[k],v))out.fields[k]=[stamp,v]};
+    for(const [k,v] of Object.entries(now))set(k,v);
+    for(const k of Object.keys(prev))if(!Object.hasOwn(now,k)&&!/^p\d/.test(k)&&k!=='submitted')set(k,null);
+    return Object.keys(out.fields).length?out:null;
+  }
+  function quizFields(quiz) {
+    const q=quiz||C.blankDay().quiz,out={};
+    for(let i=0;i<C.kana.length;i++){
+      for(const t of ['h','k']){
+        const a=q.answers?.[i]?.[t];
+        if(C.present(a))out['a'+i+t]=a;
+      }
+      if(['right','wrong','check','blank'].includes(q.marks?.[i]))out['m'+i]=q.marks[i];
+    }
+    if(q.submitted)out.submitted=true;
+    if(q.paper)out.paper=true;
+    if(q.cursor)out.quizCursor=q.cursor;
+    return out;
+  }
+  function wordsFields(day,deck,record) {
+    const d=day||{}, result={};
+    for(const id of record?.known||[])if(word(id))result['w'+id]=1;
+    for(const id of record?.again||[])if(word(id))result['w'+id]=-1;
+    for(const id of d.again||[])if(word(id))result['w'+id]=-1;
+    for(const id of d.learned||[])if(word(id))result['w'+id]=1;
+    for(const id of record?.passed||[])if(word(id))result['p'+id]=true;
+    const spell=round(d.spelling,deck);
+    if(spell){
+      result[deckKey(deck)]=spell;
+      for(const id of deck)if(spell.round>1||!spell.queue.includes(id))result['p'+id]=true;
+    }
+    if((d.learned?.length||d.again?.length)&&word(deck[d.cursor]))result.cursor=deck[d.cursor];
+    return result;
+  }
+  function snapshotDay(key,base,day,entry,stamp) {
+    const n=P.sizeFor(entry,day), deck=deckFor(base,key,n);
+    const data={...wordsFields(day,deck,entry),...quizFields(day?.quiz)};
+    if(entry?.quiz)data.submitted=true;
+    if(!Object.keys(data).length)return null;
+    return change(dayId(key),stamp,{}, {...data,bank:n});
+  }
+  function editDay(key,deck,n,oldDay,newDay,area,stamp) {
+    const before=oldDay||C.blankDay(), after=newDay||C.blankDay();
+    const extract=area==='words'?d=>wordsFields(d,deck):d=>quizFields(d.quiz);
+    const patch=change(dayId(key),stamp,extract(before),extract(after));
+    if(patch&&!oldDay)patch.fields.bank=[stamp,n];
+    return patch;
+  }
+  function unpackDay(doc,base) {
+    const key=doc.id.slice(1),n=bank(field(doc,'bank')),deck=deckFor(base,key,n);
+    const day=C.blankDay(),q=day.quiz,known=[],again=[],passed=[];
+    const byStamp=Object.entries(doc.fields).sort(([a,[sa]],[b,[sb]])=>sa===sb?a.localeCompare(b):sa.localeCompare(sb));
+    for(const [k,[,v]] of byStamp){
+      if(v===null)continue;
+      const id=Number(k.slice(1));
+      if(/^w\d+$/.test(k)&&word(id)){
+        if(v===1)known.push(id);else if(v===-1)again.push(id);
+      }else if(/^p\d+$/.test(k)&&word(id)&&v===true)passed.push(id);
+      else if(/^m\d+$/.test(k)&&integer(id,103)&&['right','wrong','check','blank'].includes(v))q.marks[id]=v;
+      else if(/^a\d{1,3}[hk]$/.test(k)){
+        const i=Number(k.slice(1,-1));
+        if(!integer(i,103))continue;
+        if(typeof v==='string'||(Array.isArray(v)&&v.every(s=>typeof s==='string')))(q.answers[i]||={})[k.at(-1)]=v;
+      }
+    }
+    q.submitted=field(doc,'submitted')===true;
+    q.paper=field(doc,'paper')===true;
+    const cursor=field(doc,'quizCursor',0);q.cursor=integer(cursor,103)?cursor:0;
+    day.learned=known.filter(id=>deck.includes(id));day.again=again.filter(id=>deck.includes(id));
+    const todo=deck.filter(id=>!day.learned.includes(id)&&!day.again.includes(id)).concat(day.again);
+    const preferred=field(doc,'cursor');
+    const next=todo.includes(preferred)?preferred:todo[0];
+    day.cursor=Math.max(0,deck.indexOf(next));
+    day.spelling=round(field(doc,deckKey(deck)),deck);
+    const record={quiz:q.submitted,answered:C.countAnswered(q),bank:n,learned:day.learned.length,known,again,passed};
+    return {key,day,record,deck};
+  }
+  const bucketFields=(v,keys)=>{
+    const obj={};
+    for(const k of keys)for(const id of v?.[k]||[])obj[k+':'+id]=true;
+    return obj;
+  };
+  const list=(doc,k,valid)=>Object.entries(doc.fields).filter(([key,[,on]])=>key.startsWith(k+':')&&on===true)
+    .sort((a,b)=>b[1][0].localeCompare(a[1][0])).map(([key])=>key.slice(k.length+1)).filter(valid);
+  function sharedFields(id,data) {
+    const v=data||{};
+    if(id==='saved')return bucketFields(v,['words','quotes']);
+    if(id==='listening'){
+      const out=bucketFields(v,['heard','known','practice']);
+      if(v.id&&date(v.day))out.track={day:v.day,id:v.id,seen:v.seen,history:v.history,today:v.today};
+      return out;
+    }
+    if(id==='write-v1'){
+      const out={};
+      for(const [key,r] of Object.entries(v.records||{})){
+        if(!/^N[2-5]-\d{1,3}$/.test(key))continue;
+        out['r:'+key]={status:r.status,solved:!!r.solved,attempts:r.attempts||1,last:String(r.last||'').slice(0,140),date:r.date};
+      }
+      if(v.current&&Object.keys(out).length)out.current=v.current;
+      for(const [key,value] of Object.entries(v.bookmarks||{}))out['mark:'+key]=value;
+      return out;
+    }
+    return {};
+  }
+  function sharedEdit(id,prev,now,stamp){return change(id,stamp,sharedFields(id,prev),sharedFields(id,now));}
+  function unpackShared(doc,local={}) {
+    if(doc.id==='saved')return {
+      words:unique(list(doc,'words',x=>word(+x)).map(Number)),
+      quotes:unique(list(doc,'quotes',x=>integer(+x,AsahiWords.quotes.length-1)).map(Number))
+    };
+    if(doc.id==='listening'){
+      const ids=AsahiReadings.stories.map(x=>x.id),out={...field(doc,'track',{})};
+      for(const k of ['heard','known','practice'])out[k]=list(doc,k,id=>ids.includes(id));
+      return AsahiListenCore.clean(out,ids);
+    }
+    if(doc.id==='write-v1'){
+      const valid=new Set(AsahiLessons.map(q=>q.id)), current=field(doc,'current');
+      const out={records:{},drafts:{...local.drafts},bookmarks:{},current:valid.has(current)?current:'N5-1'};
+      for(const [key,[,v]] of Object.entries(doc.fields)){
+        if(!v)continue;
+        if(key.startsWith('mark:')&&/^N[2-5]$/.test(key.slice(5))&&valid.has(v))out.bookmarks[key.slice(5)]=v;
+        if(!key.startsWith('r:')||!valid.has(key.slice(2)))continue;
+        if(!['right','fix','compare'].includes(v.status)||typeof v.last!=='string'||!integer(v.attempts,1e7))continue;
+        const id=key.slice(2);
+        out.records[id]={...v,last:v.last.slice(0,140)};
+        // Never erase a local, unsent draft when another device finishes a prompt.
+        if(!Object.hasOwn(out.drafts,id)||out.drafts[id]===local.records?.[id]?.last)out.drafts[id]=out.records[id].last;
+      }
+      return out;
+    }
+  }
+  function validDoc(d){
+    if(!d||typeof d.id!=='string'||!isId(d.id)||!d.fields||typeof d.fields!=='object')return false;
+    const fields=Object.entries(d.fields);
+    return fields.length<=21000&&fields.every(([k,v])=>/^[a-zA-Z][a-zA-Z0-9.:_-]{0,140}$/.test(k)&&
+      !['constructor','prototype'].includes(k)&&Array.isArray(v)&&v.length===2&&typeof v[0]==='string'&&/^\d{13}-[a-zA-Z0-9_-]{5,24}$/.test(v[0]));
+  }
+  globalThis.AsahiSyncModel={date,word,empty,clock,change,merge,snapshotDay,editDay,unpackDay,sharedEdit,unpackShared,field,dayId,validDoc,equal};
+})();
+
+</script>
+<script>
+/* Device key and encrypted, revision-checked storage. No key is part of the build.
+   The server receives an independent access secret, opaque names and sealed data. */
+(() => {
+  'use strict';
+  const M=AsahiSyncModel;
+  const alph='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const utf=new TextEncoder(), plain=new TextDecoder('utf-8',{fatal:true});
+  const enc=s=>utf.encode(s);
+  const random=n=>crypto.getRandomValues(new Uint8Array(n));
+  const digest=async d=>new Uint8Array(await crypto.subtle.digest('SHA-256',d));
+  const b64=bytes=>{
+    let s='';
+    for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));
+    return btoa(s).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  };
+  const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+  function failure(kind){return Object.assign(new Error(kind),{kind});}
+  const cleanCode=v=>String(v||'').normalize('NFKC').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  const display=v=>(cleanCode(v).match(/.{1,4}/g)||[]).join('-');
+  const check=async v=>Array.from((await digest(enc('asahi-check-1/'+v))).slice(0,2),n=>alph[n&31]).join('');
+  async function createCode(){
+    const base=Array.from(random(26),n=>alph[n&31]).join('');
+    return base+await check(base);
+  }
+  const hkdfSalt=enc('asahi.japanese.sync/v1');
+  async function keyring(input){
+    const code=cleanCode(input);
+    if(code.length!==28||[...code].some(c=>!alph.includes(c))||await check(code.slice(0,26))!==code.slice(26))throw failure('code');
+    const master=await crypto.subtle.importKey('raw',enc(code),'HKDF',false,['deriveKey','deriveBits']);
+    const params=name=>({name:'HKDF',hash:'SHA-256',salt:hkdfSalt,info:enc(name)});
+    const bits=async name=>b64(new Uint8Array(await crypto.subtle.deriveBits(params(name),master,256)));
+    const key=await crypto.subtle.deriveKey(params('records'),master,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const auth=await bits('service'), channel=await bits('updates'), id=(await bits('local')).slice(0,20);
+    async function transform(bytes,zip) {
+      const Stream=zip?CompressionStream:DecompressionStream;
+      const stream=new Blob([bytes]).stream().pipeThrough(new Stream('gzip'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    async function seal(doc){
+      if(!M.validDoc(doc))throw failure('data');
+      const slot=await bits('item/'+doc.id), iv=random(12);
+      const raw=enc(JSON.stringify(doc));
+      let content=raw, compressed=0;
+      if(raw.length>1024&&typeof CompressionStream==='function'&&typeof DecompressionStream==='function'){
+        const gzip=await transform(raw,true);
+        if(gzip.length<raw.length){content=gzip;compressed=1;}
+      }
+      const algorithm={name:'AES-GCM',iv,additionalData:enc('asahi/v1/'+compressed+'/'+slot)};
+      const cipher=new Uint8Array(await crypto.subtle.encrypt(algorithm,key,content));
+      const body=new Uint8Array(13+cipher.length);
+      body[0]=compressed;body.set(iv,1);body.set(cipher,13);
+      if(body.length>1250000)throw failure('large');
+      return {slot,body:b64(body)};
+    }
+    async function open(row) {
+      try{
+        const {slot,body}=row;
+        if(!/^[\w-]{43}$/.test(slot)||typeof body!=='string'||body.length>1700000)throw Error();
+        const bytes=decode(body),compressed=bytes[0];
+        if(compressed>1||bytes.length<30)throw Error();
+        const algorithm={name:'AES-GCM',iv:bytes.subarray(1,13),additionalData:enc('asahi/v1/'+compressed+'/'+slot)};
+        let data=new Uint8Array(await crypto.subtle.decrypt(algorithm,key,bytes.subarray(13)));
+        if(compressed){
+          if(typeof DecompressionStream==='undefined')throw failure('browser');
+          data=await transform(data,false);
+        }
+        const doc=JSON.parse(plain.decode(data));
+        if(!M.validDoc(doc)||slot!==await bits('item/'+doc.id))throw Error();
+        return doc;
+      }catch(e){if(e.kind==='browser')throw e;throw failure('data');}
+    }
+    return {auth,channel,id,seal,open};
+  }
+  // Only the API key marked publishable by the provider is included in the site.
+  function service(conf,keys){
+    const {origin,publicKey}=conf||{};
+    if(!origin||!publicKey)throw failure('setup');
+    const url=origin+'/rest/v1/rpc/asahi_exchange';
+    let socket=null,sub=null,joined=false;
+    // A notification is never a data source. Only signal a successful commit,
+    // then other devices read their own verified changes over HTTPS.
+    async function announce(){
+      const target=sub;
+      if(!target)return;
+      try{
+        if(joined&&await target.send({type:'broadcast',event:'change',payload:{changed:true}},{timeout:2800})==='ok')return;
+        if(target===sub)await target.httpSend('change',{changed:true},{timeout:4000});
+      }catch{/* The periodic revision check remains available. */}
+    }
+    async function send(since,changes=[],init=false) {
+      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),24000);
+      try{
+        const res=await fetch(url,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',
+          signal:controller.signal,headers:{'Content-Type':'application/json',apikey:publicKey},
+          body:JSON.stringify({p_access:keys.auth,p_since:since,p_changes:changes,p_create:init,p_topic:keys.channel})});
+        if(!res.ok)throw failure(res.status===429?'busy':res.status===413?'large':'network');
+        const data=await res.json();
+        if(data?.error)throw failure(String(data.error));
+        if(!Number.isSafeInteger(data?.rev)||data.rev<0||!Array.isArray(data.items))throw failure('data');
+        if(data.ok&&changes.length)void announce();
+        return data;
+      }catch(e){throw e?.kind?e:failure('network');}
+      finally{clearTimeout(timeout);}
+    }
+    function close(){
+      if(!socket)return;
+      const client=socket;
+      socket=null;sub=null;joined=false;
+      try{client.disconnect();}catch{}
+    }
+    async function watch(onChange,onStatus){
+      close();
+      const {RealtimeClient}=await library();
+      const client=socket=new RealtimeClient(origin.replace(/^http/,'ws')+'/realtime/v1',{params:{apikey:publicKey},vsn:'1.0.0',heartbeatIntervalMs:25000});
+      sub=client.channel('asahi:'+keys.channel,{config:{broadcast:{self:false,ack:true}}});
+      // Notifications are hints only. All data is read separately and authenticated.
+      sub.on('broadcast',{event:'change'},()=>{if(client===socket)onChange();});
+      sub.subscribe(status=>{if(client===socket){joined=status==='SUBSCRIBED';onStatus(joined);}});
+    }
+    return {send,watch,close};
+  }
+  let loading=null;
+  function library(){
+    if(globalThis.AsahiCloudLib)return Promise.resolve(globalThis.AsahiCloudLib);
+    if(!loading)loading=new Promise((resolve,reject)=>{
+      const el=document.createElement('script');
+      el.src='assets/cloud-lib-v1.js';
+      el.onload=()=>{if(globalThis.AsahiCloudLib)resolve(AsahiCloudLib);else reject(failure('network'))};
+      el.onerror=()=>reject(failure('network'));document.head.append(el);
+    }).catch(e=>{loading=null;throw e;});
+    return loading;
+  }
+  globalThis.AsahiCloud={failure,createCode,cleanCode,display,keyring,service,library,nonce:()=>b64(random(9))};
+})();
+
+</script>
+<script>
+/* The pending flag and the merged record are committed in a single IndexedDB
+   transaction. A response to an older upload cannot clear an edit made in flight. */
+(() => {
+  'use strict';
+  const M=AsahiSyncModel,B=AsahiCloud;
+  const memberKey='asahi-account-v1';
+  const prefix=id=>'asahi-v1@'+id+':';
+  const database=id=>'asahi-cloud-v1-'+id;
+  const request=r=>new Promise((resolve,reject)=>{
+    r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(B.failure('storage'));
+  });
+  async function connect(id){
+    const req=indexedDB.open(database(id),1);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      db.createObjectStore('parts',{keyPath:'id'}).createIndex('dirty','dirty');
+      db.createObjectStore('meta');
+    };
+    const db=await request(req);
+    db.onversionchange=()=>db.close();
+    function transaction(op,write=false){
+      return new Promise((resolve,reject)=>{
+        const tx=db.transaction(['parts','meta'],write?'readwrite':'readonly');
+        let result,problem;
+        tx.oncomplete=()=>resolve(result);
+        tx.onabort=()=>reject(problem||B.failure('storage'));
+        Promise.resolve(op(tx.objectStore('parts'),tx.objectStore('meta')))
+        .then(v=>{result=v},e=>{problem=e;try{tx.abort()}catch{}});
+      });
+    }
+    const meta=()=>transaction((p,m)=>request(m.get('active')));
+    const setup=(code,rev,docs,dirty)=>transaction(async(p,m)=>{
+      p.clear();
+      m.put({code,rev,last:Date.now()},'active');
+      for(const doc of docs)p.put({id:doc.id,doc,change:1,dirty:dirty.has(doc.id)?1:0});
+    },true);
+    const all=()=>transaction(async p=>(await request(p.getAll())).map(x=>x.doc));
+    const patch=changes=>transaction(async p=>{
+      const rows=[];
+      for(const d of changes){
+        const prev=await request(p.get(d.id)),doc=M.merge(prev?.doc,d);
+        if(!prev||!M.equal(doc,prev.doc))p.put({id:d.id,doc,change:(prev?.change||0)+1,dirty:1});
+        rows.push(doc);
+      }
+      return rows;
+    },true);
+    const pending=()=>transaction(async(p,m)=>{
+      const [meta,rows]=await Promise.all([request(m.get('active')),request(p.index('dirty').getAll(1,24))]);
+      if(!meta)throw B.failure('missing');
+      return {rev:meta.rev,rows};
+    });
+    const accept=(rev,next,sent,updates)=>transaction(async(p,m)=>{
+      const current=await request(m.get('active'));
+      if(!current||current.rev!==rev)return null;
+      const paint=[];
+      for(const ack of sent){
+        const row=await request(p.get(ack.id));
+        if(row&&row.change===ack.change)p.put({...row,dirty:0});
+      }
+      for(const incoming of updates){
+        const row=await request(p.get(incoming.id));
+        const doc=M.merge(row?.doc,incoming);
+        const dirty=row?.dirty&&!M.equal(doc,incoming)?1:0;
+        p.put({id:doc.id,doc,dirty,change:(row?.change||0)+1});
+        if(!row||!M.equal(row.doc,doc))paint.push(doc);
+      }
+      m.put({...current,rev:next,last:Date.now()},'active');
+      return paint;
+    },true);
+    const get=id=>transaction(async p=>(await request(p.get(id)))?.doc);
+    return {meta,setup,all,get,patch,pending,accept,close:()=>db.close()};
+  }
+  async function pack(rows,ring){
+    const changes=[];let bytes=0;
+    for(const {doc} of rows){
+      const sealed=await ring.seal(doc);
+      if(bytes&&bytes+sealed.body.length>1870000)break;
+      changes.push(sealed);bytes+=sealed.body.length;
+    }
+    return changes;
+  }
+  async function unpack(result,ring,rev){
+    if(!Number.isSafeInteger(result.next)||result.next<rev||result.next>result.rev||
+       (result.rev>rev&&result.next===rev)||result.items.length>64)throw B.failure('data');
+    return Promise.all(result.items.map(row=>ring.open(row)));
+  }
+  async function pull(api,ring){
+    const docs=new Map();let rev=0;
+    for(let i=0;i<2048;i++){
+      const res=await api.send(rev);
+      for(const doc of await unpack(res,ring,rev))docs.set(doc.id,doc);
+      rev=res.next;
+      if(rev===res.rev){
+        const start=M.field(docs.get('plan'),'start');
+        if(!M.date(start))throw B.failure('data');
+        return {rev,docs,start};
+      }
+    }
+    throw B.failure('large');
+  }
+  async function exchange(store,ring,api,apply,alive) {
+    // The revision is a compare-and-swap precondition for the entire upload.
+    // On contention, the server returns remote changes instead of writing over them.
+    let changed=false,draining=false;
+    for(let step=0;step<50&&alive();step++){
+      const {rev,rows}=await store.pending();
+      if(step&&!rows.length&&!draining)return {changed,done:true};
+      const changes=draining?[]:await pack(rows,ring);
+      if(!alive())break;
+      const reply=await api.send(rev,changes);
+      if(!alive())break;
+      const incoming=await unpack(reply,ring,rev);
+      const sent=reply.ok?rows.slice(0,changes.length):[];
+      if(reply.ok&&(reply.rev!==rev+sent.length||!sent.length||incoming.length))throw B.failure('data');
+      if(!alive())break;
+      const updates=await store.accept(rev,reply.next,sent,incoming);
+      if(!updates){draining=true;continue;}
+      draining=reply.rev!==reply.next;
+      if(updates.length&&alive()){
+        await apply(updates);changed=true;
+      }
+      if(!changes.length&&!draining&&!rows.length)return {changed,done:true};
+    }
+    return {changed,done:false};
+  }
+  globalThis.AsahiSyncStore={connect,memberKey,prefix,database,pack,pull,exchange};
+})();
+
+</script>
+<script>
+/* Public client configuration only. No device or administrative credentials. */
+globalThis.AsahiCloudConfig=Object.freeze({origin:'https://dbocpsbglzyesszouflr.supabase.co',publicKey:'sb_publishable_uP2P5lj3aAANoeB9ped2bA_mAeNsR6C'});
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const M=AsahiSyncModel,S=AsahiSyncStore,B=AsahiCloud;
+  const {id,root}=AsahiAccount,{state,actions,modal,esc,popup,notify}=A;
+  const localClock=M.clock(B.nonce()), journal=root+'pending:';
+  const sharedKeys=['saved','listening','write-v1'];
+  const modes={
+    guest:['云同步','仅保存在本机'],start:['连接中','正在加载学习记录'],saving:['同步中','正在同步最新进度'],
+    ready:['已同步','这台设备已连接'],offline:['待同步','已保留本机进度，联网后自动同步'],
+    error:['待同步','连接暂时中断，将自动重试'],storage:['未保存','浏览器储存空间不足，请保留此页面']
+  };
+  const errors={
+    code:'同步码格式不对。请核对这 7 组字符再试一次。',
+    missing:'没有找到这份记录。请在原设备上重新查看同步码。',
+    data:'没有通过数据校验。为保护现有进度，已停止这次同步。',
+    browser:'请在新版 Edge、Safari 或 Chrome 的普通窗口中打开网站。',
+    storage:'浏览器无法保存同步信息。请允许网站存储，并检查设备剩余空间。',
+    network:'暂时连不上云端。请检查网络后重试，原来的学习记录仍在。',
+    large:'这份记录超过云端的单次存储限制。原记录已保留。',
+    revision:'云端版本异常，已保留现有学习进度。',
+    busy:'请求较多，请稍后重试。',setup:'云端服务暂时不可用，你可以先在本机学习。'
+  };
+  let phase=id?'start':'guest',db,ring,api,alive=true,live=false,launching=false,linked=false;
+  let timer=0,failureCount=0,lastTime=0,inflight=null,kick=false,flushPromise=null;
+  let code='',preview=null,working=false,lastIssue='',stage='',watching=false;
+  const volatile=new Map(),read=(key,fallback=null)=>{
+    try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v);}catch{return fallback;}
+  };
+  const write=(k,v)=>{
+    const data=JSON.stringify(v);
+    try{if(localStorage.getItem(k)!==data)localStorage.setItem(k,data);}
+    catch{throw B.failure('storage');}
+  };
+  function checkSupport(){
+    if(!globalThis.isSecureContext||!crypto?.subtle||!globalThis.indexedDB||!globalThis.structuredClone)throw B.failure('browser');
+    try{const k='asahi-check-'+B.nonce();localStorage.setItem(k,'1');localStorage.removeItem(k);}
+    catch{throw B.failure('storage');}
+  }
+  const stamp=()=>{
+    const value=localClock.next();
+    try{localStorage.setItem(root+'clock',value);}catch{}
+    return value;
+  };
+  const shortTime=ms=>new Date(ms).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const label=()=>modes[phase][0];
+  function paint(){
+    const chip=document.querySelector('.cloud-badge');
+    if(chip&&chip.dataset.phase!==phase){
+      chip.dataset.phase=phase;
+      chip.title='云同步 · '+modes[phase][1];
+      chip.setAttribute('aria-label','云同步，'+modes[phase][1]);
+      chip.innerHTML=icon(phase==='ready'?'synced':phase==='saving'?'repeat':'cloud',19)+'<span>'+label()+'</span>';
+    }
+    if(!modal.open)return;
+    for(const el of modal.querySelectorAll('[data-cloud-label]'))el.textContent=id?label():'开启';
+    for(const el of modal.querySelectorAll('[data-cloud-time]'))el.textContent=phase==='ready'&&lastTime?'上次同步 '+shortTime(lastTime):modes[phase][1];
+    for(const el of modal.querySelectorAll('[data-cloud-known]'))el.textContent=A.tracker.total().count.toLocaleString('zh-CN');
+    for(const el of modal.querySelectorAll('[data-cloud-today]'))el.textContent=state.day.learned.length;
+    for(const el of modal.querySelectorAll('[data-cloud-passed]'))el.textContent=A.tracker.total().confirmed.size.toLocaleString('zh-CN');
+    for(const el of modal.querySelectorAll('[data-cloud-issue]')){
+      el.textContent=lastIssue;el.hidden=!lastIssue;
+    }
+    const box=modal.querySelector('.cloud-summary');if(box)box.dataset.phase=phase;
+  }
+  function status(next,message=''){phase=next;lastIssue=message;paint();}
+  function later(ms=200){
+    if(!alive||!id||!linked)return;
+    clearTimeout(timer);
+    timer=setTimeout(()=>syncNow(),ms);
+  }
+  const pendingKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith(journal)).sort();
+  function capture(delta){
+    if(!alive||!id||!delta)return;
+    const key=journal+Object.values(delta.fields)[0][0]+':'+delta.id;
+    try{write(key,delta);}catch{volatile.set(key,structuredClone(delta));}
+    status(navigator.onLine?'saving':'offline');
+    if(db)drain().catch(()=>status('storage',errors.storage));
+    later(160);
+  }
+  async function drain(){
+    if(flushPromise)return flushPromise;
+    if(!db)return;
+    flushPromise=(async()=>{
+      for(;;){
+        const names=[...new Set([...pendingKeys(),...volatile.keys()])].slice(0,40);
+        if(!names.length)return;
+        const docs=names.map(key=>volatile.get(key)||read(key)).filter(Boolean);
+        if(!docs.every(M.validDoc))throw B.failure('data');
+        await db.patch(docs);
+        for(const name of names){localStorage.removeItem(name);volatile.delete(name);}
+      }
+    })();
+    try{await flushPromise;}finally{flushPromise=null;}
+  }
+  const saveDay=(key,deck,n,oldDay,newDay,area)=>{
+    if(id)capture(M.editDay(key,deck,n,oldDay,newDay,area,stamp()));
+  };
+  const shared=(k,a,b)=>{
+    if(id)capture(M.sharedEdit(k,a,b,stamp()));
+  };
+  function apply(docs,who=id,base=state.start,first=false){
+    const target=S.prefix(who), history=first?{}:read(target+'history',{});
+    let touched=false;
+    const events=new Set(),plan=Array.from(docs).find(d=>d?.id==='plan');
+    const zone=M.field(plan,'zone',AsahiAccount.zone);
+    const today=A.C.dateKey(new Date(),zone);
+    if(plan&&zone)write(target+'zone',zone);
+    for(const doc of docs){
+      localClock.see(doc);
+      if(doc.id==='plan'){write(target+'start',base);continue;}
+      if(sharedKeys.includes(doc.id)){
+        const old=read(target+doc.id,{}),fresh=M.unpackShared(doc,old);
+        if(!M.equal(old,fresh)){
+          write(target+doc.id,fresh);
+          if(doc.id==='listening')events.add('asahi-listening');
+          if(doc.id==='write-v1')events.add('asahi-writing');
+        }
+        continue;
+      }
+      if(doc.id[0]!=='d')continue;
+      const {key,day,record}=M.unpackDay(doc,base);
+      if(key===today||key>today||localStorage.getItem(target+doc.id)!==null)write(target+doc.id,day);
+      history[key]=record;touched=true;
+    }
+    if(touched||first)write(target+'history',history);
+    if(!first){
+      A.sync();
+      for(const event of events)window.dispatchEvent(new Event(event));
+    }
+  }
+  async function localSnapshot(importing){
+    const docs=new Map(),base=state.start;
+    const s=importing?'0000000000000-'+B.nonce():stamp();
+    const add=doc=>{if(doc)docs.set(doc.id,doc);};
+    if(!importing)add(M.change('plan',s,{},{start:base,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||''}));
+    const history=A.get('history',{}),dates=new Set([...Object.keys(history),state.today]);
+    for(const k of Object.keys(localStorage))if(k.startsWith(root+'d')&&M.date(k.slice((root+'d').length)))dates.add(k.slice((root+'d').length));
+    for(const key of dates){
+      if(!M.date(key))continue;
+      const rec=history[key];
+      let day=A.get('d'+key,null);
+      if(!day&&rec)try{day=await AsahiArchive.read(key);}catch{if(rec.quiz)throw B.failure('storage');}
+      add(M.snapshotDay(key,base,day,rec,s));
+    }
+    for(const k of sharedKeys)add(M.sharedEdit(k,null,A.get(k,null),s));
+    return docs;
+  }
+  function currentAccount(){
+    return !!(alive&&id&&localStorage.getItem(S.memberKey)===id);
+  }
+  async function flush(){
+    if(!currentAccount()||!linked)return;
+    if(!navigator.onLine){status('offline');return;}
+    if(phase!=='ready')status('saving');
+    await drain();
+    const run=async()=>{
+      if(!currentAccount())return;
+      const result=await S.exchange(db,ring,api,async updates=>{
+        // Re-read the newest merged records after any edit made while fetching.
+        await drain();
+        const newest=await Promise.all(updates.map(d=>db.get(d.id)));
+        if(!currentAccount())return;
+        for(const k of [...pendingKeys(),...volatile.keys()]){
+          const delta=volatile.get(k)||read(k);if(!delta)continue;
+          const i=newest.findIndex(d=>d?.id===delta.id);
+          if(i>=0)newest[i]=M.merge(newest[i],delta);
+        }
+        apply(newest.filter(Boolean));
+      },currentAccount);
+      if(!currentAccount())return;
+      const remain=await db.pending();
+      if(!result.done||remain.rows.length||pendingKeys().length||volatile.size){kick=true;status('saving');return;}
+      write(root+'applied',remain.rev);
+      lastTime=Date.now();failureCount=0;
+      status('ready');
+    };
+    if(navigator.locks?.request)await navigator.locks.request('asahi-sync-'+id,run);
+    else await run();
+  }
+  async function syncNow(){
+    if(!id||!alive)return;
+    if(!linked){if(!launching)await launch();return;}
+    if(inflight){kick=true;return inflight;}
+    clearTimeout(timer);
+    inflight=flush().catch(err=>{
+      failureCount++;
+      status(err.kind==='storage'?'storage':navigator.onLine?'error':'offline',errors[err.kind]||errors.network);
+    }).finally(()=>{
+      inflight=null;
+      const wait=kick?100:failureCount?Math.min(45000,1200*2**Math.min(6,failureCount)):live?8000:2500;
+      kick=false;
+      if(!document.hidden&&navigator.onLine)later(wait);
+    });
+    return inflight;
+  }
+  function watch(){
+    if(watching||!api||document.hidden)return;
+    watching=true;
+    api.watch(()=>later(45),on=>{
+      if(!alive)return;
+      live=on;later(on?80:1300);
+    }).catch(()=>{live=false;watching=false;});
+  }
+  async function launch(){
+    if(!id||launching||!alive||linked)return;
+    launching=true;
+    try{
+      checkSupport();
+      const prior=localStorage.getItem(root+'clock');
+      if(prior)localClock.see({fields:{clock:[prior,0]}});
+      db=await S.connect(id);
+      const session=await db.meta();
+      if(!session)throw B.failure('missing');
+      code=session.code;ring=await B.keyring(code);
+      if(ring.id!==id)throw B.failure('data');
+      api=B.service(globalThis.AsahiCloudConfig,ring);
+      await drain();
+      const base=M.field(await db.get('plan'),'start');
+      if(!M.date(base))throw B.failure('data');
+      if(read(root+'applied',-1)!==session.rev)apply(await db.all(),id,base);
+      else{
+        const today=await db.get(M.dayId(state.today));
+        if(today)apply([today],id,base);
+      }
+      lastTime=session.last;linked=true;
+      watch();void syncNow();
+      if(sessionStorage.getItem('asahi-show-pair')===id){
+        sessionStorage.removeItem('asahi-show-pair');pairScreen(true);
+      }
+    }catch(e){status('error',errors[e.kind]||errors.storage);}
+    finally{launching=false;}
+  }
+  async function historical(key){
+    if(!id||!M.date(key))return null;
+    const store=db||await S.connect(id);
+    try{const doc=await store.get(M.dayId(key));return doc?M.unpackDay(doc,state.start).day:null;}
+    finally{if(store!==db)store.close();}
+  }
+  async function activate(candidate,keys,snapshot,dirty,created){
+    const who=keys.id,target=S.prefix(who);
+    if(localStorage.getItem(S.memberKey))throw B.failure('busy');
+    const next=await S.connect(who);
+    try{
+      await next.setup(candidate,snapshot.rev,snapshot.docs.values(),dirty);
+      apply([...snapshot.docs.values()],who,snapshot.start,true);
+      write(target+'applied',snapshot.rev);
+      if(created)sessionStorage.setItem('asahi-show-pair',who);
+      localStorage.setItem(S.memberKey,who);
+    }finally{next.close();}
+    location.reload();
+  }
+  async function create(){
+    checkSupport();
+    const local=await localSnapshot(false);
+    const candidate=await B.createCode(),keys=await B.keyring(candidate);
+    const service=B.service(globalThis.AsahiCloudConfig,keys);
+    const rows=Array.from(local.values(),doc=>({doc}));
+    const changes=await S.pack(rows.slice(0,24),keys);
+    const result=await service.send(0,changes,true);
+    if(!result.ok||result.rev!==changes.length)throw B.failure('data');
+    const rest=new Set(rows.slice(changes.length).map(d=>d.doc.id));
+    await activate(candidate,keys,{rev:result.rev,docs:local,start:state.start},rest,true);
+  }
+  async function lookup(input){
+    checkSupport();
+    const candidate=B.cleanCode(input);
+    const keys=await B.keyring(candidate),service=B.service(globalThis.AsahiCloudConfig,keys);
+    const snapshot=await S.pull(service,keys);
+    const history={};
+    for(const doc of snapshot.docs.values())if(doc.id[0]==='d'){
+      const {key,record}=M.unpackDay(doc,snapshot.start);history[key]=record;
+    }
+    if(!modal.open||stage!=='join')return;
+    preview={candidate,keys,snapshot};
+    const today=A.C.dateKey(new Date(),M.field(snapshot.docs.get('plan'),'zone'));
+    confirmJoin(AsahiProgress.total(history).count,history[today]?.learned||0);
+  }
+  async function join(){
+    if(!preview)throw B.failure('code');
+    const {candidate,keys,snapshot}=preview;
+    const dirty=new Set();
+    if(modal.querySelector('#combine-local')?.checked){
+      const local=await localSnapshot(true);
+      for(const [k,v] of local){
+        const before=snapshot.docs.get(k),doc=M.merge(before,v);
+        if(!M.equal(before,doc))dirty.add(k);
+        snapshot.docs.set(k,doc);
+      }
+    }
+    await activate(candidate,keys,snapshot,dirty,false);
+  }
+  function retire(){
+    alive=false;linked=false;
+    clearTimeout(timer);api?.close();db?.close();
+  }
+  async function unlink(){
+    if(!db||!linked)throw B.failure('network');
+    await drain();
+    if(inflight)await inflight;
+    if((await db.pending()).rows.length||volatile.size||pendingKeys().length)throw B.failure('pending');
+    retire();
+    localStorage.removeItem(S.memberKey);
+    for(const key of Object.keys(localStorage))if(key.startsWith(root))localStorage.removeItem(key);
+    indexedDB.deleteDatabase(S.database(id));
+    indexedDB.deleteDatabase('asahi-writing-v1-'+id);
+    location.reload();
+  }
+
+  // Pairing screens never put credentials in query strings or server requests.
+  const helper=()=>`<p class="cloud-hint">同步单词、拼写自测、收藏、五十音测试、听读和已提交的中译日练习。未提交的译文草稿仅留在本机。</p>`;
+  const localCount=()=>A.tracker.total().count.toLocaleString('zh-CN');
+  const summary=(custom='')=>`<div class="cloud-summary" data-phase="${phase}">
+    <div class="cloud-sign">${icon(id?'synced':'devices',27)}</div>
+    <div><strong>${custom||'已背 <b data-cloud-known>'+localCount()+'</b> 个单词'}</strong>
+    <small ${id?'data-cloud-time':''}>${id?modes[phase][1]:'今日已记住 '+state.day.learned.length+' / 20 词'}</small></div></div>`;
+  function sheet(next,title,body){
+    stage=next;
+    popup(title,body+'<p class="cloud-issue" data-cloud-issue role="alert" hidden></p>','cloud-dialog');
+    paint();
+  }
+  function overview(){
+    preview=null;
+    if(!id){
+      lastIssue='';
+      sheet('intro','跨设备同步',`
+        ${summary()}
+        <p class="cloud-lead">第一次使用时，在已有学习记录的设备上开启同步。换设备后，扫码或输入同步码即可接着学。</p>
+        <button class="btn cloud-action" data-act="cloudCreate">${icon('cloud')}以本机进度开启同步</button>
+        <button class="btn neutral cloud-action" data-act="cloudJoin">${icon('devices')}我已有同步码</button>
+        <div class="cloud-privacy">${icon('lock',16)}<span>学习记录在设备上加密后上传。同步码是找回记录的唯一凭据，请单独保管。</span></div>
+        ${helper()}`);
+    }else{
+      sheet('account','云同步',`
+        ${summary()}
+        <div class="cloud-current"><span>今日已背 <b data-cloud-today>${state.day.learned.length}</b> / 20</span><span>累计拼对 <b data-cloud-passed>${A.tracker.total().confirmed.size}</b> 词</span></div>
+        <button class="btn cloud-action" data-act="cloudPair">${icon('qr')}连接其他设备</button>
+        <button class="btn neutral cloud-action" data-act="cloudNow">${icon('repeat',18)}立即同步</button>
+        ${helper()}
+        ${AsahiAccount.zone?'<p class="cloud-hint">每天按首台设备的时区（'+esc(AsahiAccount.zone)+'）更新任务。</p>':''}
+        <div class="cloud-bottom"><span>${icon('lock',15)}端到端加密</span><button class="text-link" data-act="cloudExit">断开本机</button></div>`);
+    }
+  }
+  function enter(input=''){
+    lastIssue='';
+    sheet('join','连接已有进度',`<form id="pair-form" autocomplete="off">
+      <p class="cloud-lead">在原设备的「云同步」中打开「连接其他设备」，将显示的同步码填到这里。</p>
+      <label for="pair-code">同步码</label>
+      <input id="pair-code" type="password" maxlength="64" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="粘贴 7 组同步码" required>
+      <label class="cloud-toggle"><input id="show-code" type="checkbox"> 显示同步码</label>
+      <button class="btn cloud-action" type="submit">查看云端进度</button>
+      <button class="btn neutral cloud-action" type="button" data-act="cloudPanel">返回</button>
+      <p class="cloud-hint">请只在自己的设备上连接。核对进度后，再决定是否合并本机记录。</p>
+    </form>`);
+    const field=modal.querySelector('#pair-code');
+    field.value=input;
+    modal.querySelector('#show-code').addEventListener('change',e=>{field.type=e.target.checked?'text':'password';});
+    modal.querySelector('#pair-form').addEventListener('submit',e=>{
+      e.preventDefault();void guard(e.submitter||modal.querySelector('[type=submit]'),()=>lookup(field.value));
+    });
+    if(!input)field.focus();
+  }
+  function confirmJoin(count,today){
+    const hasLocal=Object.keys(state.history).length||state.saved.words.length||state.saved.quotes.length||A.get('listening',null)||A.get('write-v1',null)||A.get('d'+state.today,null);
+    sheet('confirm','核对学习进度',`
+      <div class="cloud-summary"><div class="cloud-sign">${icon('synced',25)}</div><div><strong>云端已背 ${count.toLocaleString('zh-CN')} 词</strong><small>今日已背 ${today} / 20 词</small></div></div>
+      ${hasLocal?`<label class="cloud-check"><input type="checkbox" id="combine-local" checked><span><b>合并本机记录</b><small>本机已背 ${localCount()} 词。重复的词只计一次，冲突时优先保留云端状态。</small></span></label>`:'<p class="cloud-lead">连接后，这台设备会自动同步你的词表和练习进度。</p>'}
+      <button class="btn cloud-action" data-act="cloudConfirm">${icon('check',18)}确认连接</button>
+      <button class="btn neutral cloud-action" data-act="cloudPanel">取消</button>
+      <p class="cloud-hint">断开本机后会恢复连接前保存在此浏览器的记录。</p>`);
+  }
+  function pairScreen(first=false){
+    if(!code){status('error',errors.storage);return;}
+    sheet('pair',first?'云同步已开启':'连接其他设备',`
+      <p class="cloud-lead">${first?'请先保存下面的同步码。新设备可以直接扫码，也可以在「云同步」中输入这份码。':'用新设备的相机扫码，或在新设备上打开「云同步」，选择「我已有同步码」。'}</p>
+      <div class="cloud-code-box"><div id="pair-qr" aria-label="新设备配对二维码" role="img"></div>
+      <code id="pair-text" dir="ltr">${esc(B.display(code))}</code></div>
+      <div class="cloud-privacy warn">${icon('lock',17)}<span>持有此码或二维码的人可以查看和修改你的进度。请勿公开或转发。丢失所有已连接设备和同步码后将无法恢复。</span></div>
+      <button class="btn cloud-action" data-act="cloudCopy">${icon('copy',18)}复制同步码</button>
+      <button class="btn neutral cloud-action" data-act="cloudPanel">${first?'我已保存':'返回'}</button>`);
+    const holder=modal.querySelector('#pair-qr');
+    B.library().then(({qrcode})=>{
+      if(!holder.isConnected||!modal.open)return;
+      const qr=qrcode(0,'M');
+      qr.addData(new URL('./',location.href).href+'#pair/'+code,'Byte');qr.make();
+      holder.innerHTML=qr.createSvgTag({cellSize:4,margin:16,scalable:true});
+    }).catch(()=>{holder.hidden=true;});
+  }
+  function disconnectScreen(){
+    sheet('unlink','断开这台设备',`
+      <p class="cloud-lead">请先确认已保存同步码。断开后会移除这台设备的同步码和云端副本，并恢复连接前的本机记录。其他设备和云端记录不受影响。</p>
+      <button class="btn cloud-action" data-act="cloudPair">先保存同步码</button>
+      <button class="btn neutral cloud-action" data-act="cloudUnlink">确认断开本机</button>
+      <button class="text-link cloud-cancel" data-act="cloudPanel">取消</button>`);
+  }
+  async function guard(el,fn){
+    if(working)return;
+    working=true;lastIssue='';paint();
+    const buttons=[...modal.querySelectorAll('button,input')];
+    const copy=el.innerHTML;
+    for(const b of buttons)b.disabled=true;
+    el.textContent='正在连接…';
+    try{await fn();}
+    catch(e){lastIssue=errors[e.kind]||errors.network;paint();}
+    finally{
+      for(const b of buttons)b.disabled=false;
+      if(el.isConnected)el.innerHTML=copy;
+      working=false;
+    }
+  }
+  errors.pending='还有尚未上传的记录。请联网同步后再断开，以免丢失进度。';
+  actions.cloudPanel=overview;
+  actions.cloudCreate=el=>guard(el,create);
+  actions.cloudJoin=()=>enter();
+  actions.cloudConfirm=el=>guard(el,join);
+  actions.cloudExit=disconnectScreen;
+  actions.cloudUnlink=el=>guard(el,unlink);
+  actions.cloudPair=()=>pairScreen();
+  actions.cloudNow=el=>guard(el,async()=>{
+    await syncNow();if(phase==='ready')notify('进度已同步');
+  });
+  actions.cloudCopy=async el=>{
+    try{
+      await navigator.clipboard.writeText(B.display(code));
+      if(el.isConnected)el.innerHTML=icon('check',18)+'已复制，请妥善保存';
+    }catch{
+      const text=modal.querySelector('#pair-text');
+      const range=document.createRange();range.selectNodeContents(text);
+      const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+      el.textContent='已选中，请手动复制';
+    }
+  };
+  modal.addEventListener('cancel',e=>{if(working)e.preventDefault();});
+  modal.addEventListener('close',()=>{
+    if(!modal.classList.contains('cloud-dialog')||modal.open)return;
+    modal.replaceChildren();preview=null;stage='';
+  });
+  function consumePair(){
+    if(location.hash==='#sync'||location.hash==='#join'){
+      const useCode=location.hash==='#join';
+      history.replaceState(null,'',location.pathname+location.search+'#home');
+      if(id&&stage==='pair'&&modal.open)return true;
+      if(useCode&&!id)enter();else overview();
+      return true;
+    }
+    if(!location.hash.startsWith('#pair/'))return false;
+    const candidate=B.cleanCode(location.hash.slice(6,90));
+    history.replaceState(null,'',location.pathname+location.search+'#home');
+    if(!id)enter(B.display(candidate));
+    else if(candidate===code)overview();
+    else{
+      overview();lastIssue='本机已连接一份学习进度。请保存原同步码、断开本机后再连接其他进度。';paint();
+    }
+    return true;
+  }
+  globalThis.AsahiLink={day:saveDay,shared,paint,historical};
+  addEventListener('storage',e=>{
+    if(e.key===S.memberKey&&e.newValue!==(id||null)){retire();location.reload();return;}
+    if(id&&e.key?.startsWith(journal)&&e.newValue)later(250);
+  });
+  addEventListener('offline',()=>{if(id){live=false;status('offline');}});
+  addEventListener('online',()=>{if(id){watch();void syncNow();}});
+  addEventListener('pagehide',()=>{if(id){api?.close();watching=false;live=false;clearTimeout(timer);}});
+  addEventListener('pageshow',e=>{if(id&&e.persisted){watch();void syncNow();}});
+  addEventListener('focus',()=>{if(id&&!document.hidden)later(80);});
+  document.addEventListener('visibilitychange',()=>{
+    if(!id)return;
+    if(!document.hidden){watch();void syncNow();}
+    else if(phase==='saving')void syncNow();
+  });
+  addEventListener('hashchange',()=>queueMicrotask(consumePair));
+  document.addEventListener('DOMContentLoaded',async()=>{
+    if(id)await launch();
+    consumePair();paint();
+  });
 })();
 
 </script>

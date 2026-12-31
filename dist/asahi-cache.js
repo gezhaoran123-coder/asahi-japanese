@@ -1,7 +1,7 @@
 'use strict';
 // Only the two public, static page documents are eligible for short-term reuse.
 const scopePath=new URL(self.registration.scope).pathname;
-const CACHE='asahi-documents-4:'+scopePath;
+const CACHE='asahi-documents-5:'+scopePath;
 const validPath = path => [scopePath,scopePath+'index.html',scopePath+'kana.html'].includes(path);
 const canonical = path => path === scopePath+'kana.html' ? path : scopePath;
 const fresh = entry => entry && Date.now()-Date.parse(entry.headers.get('date'))<24*3600000;

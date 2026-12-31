@@ -340,6 +340,7 @@
   actions.backTop=()=>window.scrollTo({top:0,behavior:'smooth'});
   actions.mark=el=>{
     const {id,status}=el.dataset;
+    const prior=reportDay!==state.today?structuredClone(reportRecord):null;
     const old=window.scrollY;
     if(report.marks[id]===status) delete report.marks[id];
     else report.marks[id]=status;
@@ -352,6 +353,7 @@
       if(!historic?.quiz?.submitted) return;
       historic.quiz.marks=report.marks;
       put('d'+reportDay,historic);
+      if(AsahiAccount.id)globalThis.AsahiLink?.day(reportDay,[],state.bankSize,prior,historic,'marks');
     }
     renderReport();
     window.scrollTo({top:old,behavior:'instant'});

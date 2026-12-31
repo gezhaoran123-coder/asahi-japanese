@@ -9,12 +9,17 @@
     if(entry?.bank===capacity) return capacity;
     return entry||knownDay(day)?original:capacity;
   }
-  function record(day,deck,bank) {
+  function record(day,deck,bank,existing) {
     const ids=xs=>[...new Set((xs||[]).filter(id=>valid(id)&&deck.includes(id)))];
     const known=ids(day.learned), again=ids(day.again);
     const round=day.spelling;
     const passed=Array.isArray(round?.queue) ? deck.filter(id=>round.round>1 || !round.queue.includes(id)):[];
-    return {quiz:!!day.quiz.submitted,learned:known.length,answered:AsahiCore.countAnswered(day.quiz),bank,known,again,passed};
+    // A newly paired device can have started on a different date. Keep those
+    // word IDs in the cumulative total without adding them to today's 20 cards.
+    const retain=(key,list)=>[...new Set([...list,...(existing?.[key]||[]).filter(id=>valid(id)&&!deck.includes(id))])];
+    return {quiz:!!day.quiz.submitted,learned:known.length,answered:AsahiCore.countAnswered(day.quiz),bank,
+      known:retain('known',known),again:retain('again',again),
+      passed:[...new Set([...passed,...(existing?.passed||[]).filter(valid)])]};
   }
   function total(history) {
     const known=new Set(), tested=new Set(), since=new Map();

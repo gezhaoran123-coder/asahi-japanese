@@ -242,4 +242,16 @@
     const item=byId.get(el.dataset.id),review=el.dataset.review==='true'&&filter==='fix';
     jump(item,review,review);
   };
+  function syncBook(){
+    book=load();
+    if(A.state.current!=='write'||!$('.write-stats'))return;
+    const input=$('#jp-sentence');
+    if(inComposition||document.activeElement===input||modal.open||(input?.value&&!result)){
+      $('.write-stats').outerHTML=stage();
+      return;
+    }
+    views.write();
+  }
+  addEventListener('asahi-writing',syncBook);
+  addEventListener('storage',e=>{if(e.key===AsahiAccount.root+key)syncBook();});
 })();

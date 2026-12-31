@@ -172,6 +172,6 @@
         return `<article class="panel saved-quote"><div><h3 lang="ja">${rich(q)}</h3><p>${q.zh}</p></div><div class="tools">${speaker(q.plain,'朗读句子')}${keep('quotes',q.id)}</div></article>`;
       }).join('')}</div>`:`<div class="empty-state panel">${sprite('bluebook')}还没有收藏的${isWords?'单词':'句子'}。点击 ${icon('saved',18)} 就可以收进这里。<br><a class="btn soft" href="${href(isWords?'words':'home')}">${isWords?'去学单词':'去看每日一句'}</a></div>`}`;
   };
-  A.vocab={wordArt,meaning,title,wordTile};
+  A.vocab={wordArt,meaning,title,wordTile,list};
   actions.savedTab=el=>{collectionTab=el.dataset.tab;views.collection();};
 })();

@@ -9,7 +9,7 @@ const updateJS=(path,content)=>{
 const finishPage=html=>{
  const styles=[];
  const stripped=html.replace(/<style>[\s\S]*?<\/style>/g,t=>{styles.push(t);return ''});
- if(styles.length!==6)throw Error('Missing CSS');
+ if(styles.length!==7)throw Error('Missing CSS');
  const setup='<template id="asahi-theme">'+styles.join('')+'</template><script>(()=>{const t=document.getElementById("asahi-theme");document.head.append(t.content);t.remove()})();</script>';
  const boot='<style id="first-frame">html{background:#f7faf9}.skip{position:absolute;left:-999px}.skip:focus{left:1rem}#retry{background:#007e6c;color:white;border:none;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}</style>';
  const tryAgain='<button type="button" id="retry" hidden>&#x91cd;&#x65b0;&#x52a0;&#x8f7d;</button><script>(()=>{const btn=document.getElementById("retry");btn.onclick=()=>location.reload();setTimeout(()=>{if(btn.isConnected)btn.hidden=false},8500);document.addEventListener("DOMContentLoaded",()=>document.getElementById("first-frame")?.remove());})();</script>';
@@ -42,12 +42,12 @@ for(const file of ['index.html','kana.html']){
    })
    .replace('tabindex="-1"></main>', 'tabindex="-1"><div role="status" style="text-align:center;margin:15vh auto;color:#076958;font:600 18px system-ui"><img alt="" width="54" height="50" src="'+logo+'"><p>&#x671d;&#x65e5;&#x5c0f;&#x5c4b;</p><p style="font:16px system-ui">&#x6b63;&#x5728;&#x52a0;&#x8f7d;&#x5b66;&#x4e60;&#x5185;&#x5bb9;&#x2026;</p></div></main>')
    .replace('</body>',()=>"<script>(()=>{if(!('serviceWorker' in navigator)||!window.isSecureContext)return;const docPath=location.pathname;navigator.serviceWorker.register('./asahi-cache.js').then(()=>navigator.serviceWorker.ready).then(reg=>reg.active?.postMessage({type:'warm',path:docPath})).catch(()=>{});})();</script>"+code.join('\n')+'\n</body>');
- if(code.length!==20||/<script[^>]+src=|rel="stylesheet"|rel="preload"/.test(html)||html.includes('file:///'))throw Error('packing');
+ if(code.length!==25||/<script[^>]+src=|rel="stylesheet"|rel="preload"/.test(html)||html.includes('file:///'))throw Error('packing');
  files[file]=Buffer.from(finishPage(html).replace(/[ \t]+$/gm,''));
 }
 for(const name of ['assets/mobile.webp','assets/morning.webp','assets/sprites.webp','assets/tea.webp','assets/fonts/klee.ttf','assets/fonts/OFL-klee.txt','assets/fonts/OFL-zen.txt'])files[name]=fs.readFileSync(path.join(root,'dist',name));
 
-for (const name of ['asahi-cache.js','assets/listen.webp','assets/wordbank-v1.js','assets/word-sources.txt']) files[name]=fs.readFileSync(path.join(root,'dist',name));
+for (const name of ['asahi-cache.js','assets/listen.webp','assets/wordbank-v1.js','assets/word-sources.txt','assets/cloud-lib-v1.js','assets/cloud-licenses.txt']) files[name]=fs.readFileSync(path.join(root,'dist',name));
 const {stories}=require('../dist/readings.js');
 for(const story of stories) {
  const file='assets/readings/'+story.id+'.mp3';

@@ -465,12 +465,14 @@
     });
     on(document.querySelector('#header .profile'),'click',pause);
     on(window,'pagehide',pause);
-    on(window,'storage',e=>{
-      if(e.key!=='asahi-v1:'+logKey||disposed)return;
+    const updateListening=()=>{
+      if(disposed)return;
       const updated=core.clean(get(logKey,{}),ids);
       if(updated.id&&updated.id!==story.id&&!modal.open&&!running())A.render(false);
       else{known=updated.known.includes(story.id);paintPrefs();}
-    });
+    };
+    on(window,'storage',e=>{if(e.key===AsahiAccount.root+logKey)updateListening();});
+    on(window,'asahi-listening',updateListening);
     const dispose=()=>{
       if(disposed)return;disposed=true;listeners.abort();
       stopRun();audio.removeAttribute('src');audio.load();

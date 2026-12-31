@@ -7,7 +7,7 @@
   const toast = document.querySelector('#toast');
   const isChart = document.body.dataset.page === 'kana';
   const actions = {}, views = {}, cleanups = [];
-  const prefix = 'asahi-v1:';
+  const prefix = globalThis.AsahiAccount?.root || 'asahi-v1:';
   const memory = new Map();
   let toastTimer;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -39,6 +39,8 @@
     finally{ recovering=false; }
   }
   function put(key,data) {
+    const shared=AsahiAccount.id&&globalThis.AsahiLink&&['saved','listening','write-v1'].includes(key);
+    const old=shared?get(key,null):null;
     try {
       localStorage.setItem(prefix+key,JSON.stringify(data));
       memory.delete(key);
@@ -47,6 +49,7 @@
       recoverSpace();
       document.querySelector('#storageNote').hidden = false;
     }
+    if(shared)AsahiLink.shared(key,old,data);
   }
   function newState() {
     const today = C.dateKey();
@@ -97,11 +100,12 @@
     }
     put('d'+today,day);
     const log = state.history = get('history',{});
-    const record = AsahiProgress.record(day,state.deck,state.bankSize);
+    const record = AsahiProgress.record(day,state.deck,state.bankSize,log[today]);
     if (record.quiz || record.learned || record.answered || day.again.length || log[today]) {
       log[today] = record;
       put('history',log);
     }
+    if(AsahiAccount.id)globalThis.AsahiLink?.day(today,state.deck,state.bankSize,previous,day,area);
     const n = document.querySelector('#streak');
     if (n) n.textContent = streak();
     return true;
@@ -162,12 +166,16 @@
     header.innerHTML = `<div class="wrap nav-wrap">
       <a class="logo" href="${href('home')}" aria-label="朝日小屋首页"><img src="assets/asahi.svg" alt="" width="44" height="42"><span>朝日小屋</span></a>
       <nav aria-label="学习导航">${nav.map(([link,ic,label])=>`<a href="${href(link)}" ${active===link?'aria-current="page"':''}>${icon(ic,19)}<span>${label}</span></a>`).join('')}</nav>
-      <button class="profile" data-act="profile" aria-label="学习记录和收藏" title="学习记录和收藏"><span class="streak">${icon('flame',21)}<span>连续 <b id="streak">${streak()}</b> 天</span></span><span class="avatar">${sprite('shiba')}</span></button>
+      <div class="user-tools">
+        <button class="cloud-badge" data-act="cloudPanel" aria-label="云同步" title="云同步">${icon('cloud',19)}<span>云同步</span></button>
+        <button class="profile" data-act="profile" aria-label="学习记录和收藏" title="学习记录和收藏"><span class="streak">${icon('flame',21)}<span>连续 <b id="streak">${streak()}</b> 天</span></span><span class="avatar">${sprite('shiba')}</span></button>
+      </div>
     </div>`;
+    globalThis.AsahiLink?.paint();
   }
-  function render(top=true) {
+  function render(top=true,retainModal=false) {
     while (cleanups.length) cleanups.pop()();
-    if (modal.open) modal.close();
+    if (modal.open&&!retainModal) modal.close();
     stopVoice();
     const route = currentRoute();
     state.current = route.name;
@@ -246,10 +254,12 @@
         const r=state.history[key], done=r?.quiz || r?.learned===20;
         return `<div class="${key===state.today?'today':''}"><small>${key===state.today?'今天':weekday(key).slice(-1)}</small><span class="${done?'done':''}">${done?icon('check',19):Number(key.slice(-2))}</span></div>`;
       }).join('')}</div>
-      <p class="minor">完成当天任一任务即可打卡。进度保存在当前浏览器中，每天按本地日期更新。</p>
+      <p class="minor">完成当天任一任务即可打卡。${AsahiAccount.zone?'所有已配对设备按同一时区换日。':'学习日按本地日期更新。'}</p>
+      <button class="cloud-profile" data-act="cloudPanel">${icon('cloud',21)}<span><b>云同步</b><small>${AsahiAccount.id?'在新设备上继续学习':'在手机和电脑上同步学习记录'}</small></span><strong data-cloud-label>${AsahiAccount.id?'已连接':'开启'}</strong></button>
       <button class="line-link" data-act="go" data-goto="collection">${icon('saved')} 我的收藏 <span>${state.saved.words.length} 词 · ${state.saved.quotes.length} 句</span></button>
       ${entries.length?`<h3 class="history-title">学习足迹</h3><div class="history-list">${entries.map(([day,r])=>`<div><span>${day===state.today?'今天':dateText(day,day.slice(0,4)!==state.today.slice(0,4))}</span>${r.quiz?`<button class="text-link" data-act="go" data-goto="report/${day}">测试答案</button>`:`<span class="minor">${r.answered? r.answered+' 题':'未交卷'}</span>`}<button class="text-link" data-act="go" data-goto="${day===state.today?'words':'review/'+day}">单词 ${r.learned}/20</button></div>`).join('')}</div>`:''}
-    `);
+    `,'profile-dialog');
+    globalThis.AsahiLink?.paint();
   };
 
   views.home = () => {
@@ -363,14 +373,38 @@
     if (refreshDay()) return;
     const next = newState();
     const changed = ['day','saved','history'].some(k=> JSON.stringify(next[k])!==JSON.stringify(state[k]));
-    if (changed) { Object.assign(state,next); render(false); }
+    if (!changed && state.start===next.start) return;
+    const {current,args}=state;
+    const sameQuiz=JSON.stringify(state.day.quiz)===JSON.stringify(next.day.quiz);
+    const sameRound=JSON.stringify(state.day.spelling)===JSON.stringify(next.day.spelling);
+    const sameDeck=state.start===next.start&&state.bankSize===next.bankSize;
+    if(sameQuiz)next.day.quiz=state.day.quiz;
+    if(sameRound)next.day.spelling=state.day.spelling;
+    Object.assign(state,next,{current,args});
+    const n=document.querySelector('#streak');if(n)n.textContent=streak();
+    if(modal.open&&modal.classList.contains('profile-dialog'))actions.profile();
+    if(modal.open&&modal.classList.contains('cloud-dialog'))globalThis.AsahiLink?.paint();
+    if(['listen','write','kana'].includes(current))return;
+    if(current==='quiz'&&sameQuiz)return;
+    if(current==='spell'&&sameRound&&sameDeck&&state.day.learned.length===20&&state.day.spelling){
+      const pill=main.querySelector('.goal-mini');if(pill)pill.outerHTML=A.tracker.small();
+      return;
+    }
+    const focus=main.contains(document.activeElement)?document.activeElement:null;
+    const caret=focus?.tagName==='INPUT'?{id:focus.id,start:focus.selectionStart,end:focus.selectionEnd}:null;
+    if(current==='words'&&sameDeck&&A.tracker.ready())A.vocab.list();
+    else render(false,true);
+    if(caret?.id&&!modal.open){
+      const target=document.getElementById(caret.id);
+      if(target){target.focus({preventScroll:true});if(caret.start!=null)target.setSelectionRange(caret.start,caret.end);}
+    }
   }
   window.addEventListener('pageshow', e=>{if (e.persisted) sync();});
   window.addEventListener('storage',e=>{
-    if (e.key===prefix+'d'+state.today || e.key===prefix+'saved' || e.key===prefix+'history') sync();
+    if (e.key===prefix+'d'+state.today || e.key===prefix+'saved' || e.key===prefix+'history' || e.key===prefix+'start') sync();
   });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync(); });
   setInterval(()=>{ if(!document.hidden) refreshDay(); },15000);
-  globalThis.A = {C,words,quotes,main,modal,state,views,actions,cleanups,esc,notify,get,put,save,href,go,dateText,weekday,speaker,keep,sprite,progress,rich,popup,pageHeading,render,stopVoice,say};
+  globalThis.A = {C,words,quotes,main,modal,state,views,actions,cleanups,esc,notify,get,put,save,href,go,dateText,weekday,speaker,keep,sprite,progress,rich,popup,pageHeading,render,stopVoice,say,sync};
   document.addEventListener('DOMContentLoaded',()=>render());
 })();
