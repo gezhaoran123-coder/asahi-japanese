@@ -6029,7 +6029,8 @@ globalThis.AsahiSpellings = {
     if(!ids?.some(id=>id>=original))return true;
     main.innerHTML=`<section class="panel empty-state" role="status">${A.sprite('bluebook')}正在载入拓展词库…<br><a href="${href('home')}" class="btn soft sm">先回首页</a></section>`;
     const pending=main.firstElementChild;
-    extended().then(()=>{if(pending.isConnected)A.render(false);},()=>{
+    // Loading a deck must not dismiss a pairing code or another open dialog.
+    extended().then(()=>{if(pending.isConnected)A.render(false,true);},()=>{
       if(pending.isConnected)pending.innerHTML=`拓展词库暂时没有加载成功，学习记录已保留。<br><button class="btn soft sm" data-act="retryWords">重新加载</button> <a class="btn neutral sm" href="${href('home')}">返回首页</a>`;
     });
     return false;
